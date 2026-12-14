@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN" data-rift-lan="no"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>裂隙行动 · RIFT OPS | 3v3 团队竞技</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='11' fill='%23060e1b'/%3E%3Cpath transform='translate(1 7)' fill='%23c1fa39' d='M1 5H58L38 29H27L40 45H24L10 25H27L35 16H9ZM47 28 61 11 53 45H42Z'/%3E%3C/svg%3E">
@@ -163,6 +163,75 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
  h1{font-size:4.78em}
  footer{gap:1.55em}
 }
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:.65em}
+#online{background:#142234ec;color:var(--green);border:1px solid var(--green);clip-path:none}
+#online:hover{background:#283e32}
+#lan{background:linear-gradient(105deg,#030a15e8,#0a122697)}
+#lanCard{width:min(850px,94vw);padding:clamp(18px,3vw,34px);box-shadow:0 34px 90px #010813a8}
+#lanCard.compact{width:min(460px,94vw)}
+#lanCard .bar,#lanCard .row{flex-wrap:wrap;gap:.7em}
+#lanCard .bar{margin-bottom:18px}
+#lanCard .button,#lanCard .primary{width:auto;padding:.68em 1.25em;margin:0;font-size:15px;font-weight:bold;letter-spacing:.03em}
+#lanCard .primary{min-width:138px}
+#lanCard .button{background:#172537}
+#lanCard .button:hover{background:#233546}
+#lanCard .eyebrow{margin-bottom:8px;font-size:12px}
+#lanCard p{color:#cbdbea}
+#lanCard form{display:grid;gap:18px}
+#lanCard label{display:grid;gap:9px;font-size:.92em;color:#c3d2df}
+#lanCard input,#lanCard select{width:100%;user-select:text;background:#09131e;border:1px solid #a5c4db59;border-radius:2px;font:inherit;color:white;padding:11px 13px;outline:none}
+#lanCard input:focus,#lanCard select:focus{border-color:var(--green)}
+#lanCard button:disabled{cursor:default;filter:saturate(.15);opacity:.45}
+#lanCard .choices{margin:0}
+#lanCard .map{height:clamp(90px,15vh,142px);aspect-ratio:auto}
+#lanCard .map:before{background-size:100% 306%;background-repeat:no-repeat}
+.netCols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#roomList{display:grid;gap:8px;max-height:52vh;overflow-y:auto;padding:1px}
+.roomEntry{display:grid;grid-template-columns:1.55fr 1fr .48fr 96px;gap:10px;align-items:center;padding:14px 16px;border:1px solid var(--line);background:#aacdf607}
+.roomEntry small,#lanCard .sub{color:#a6b8c9;font-size:13px;line-height:1.6;display:block}
+.roomEntry strong,.seat strong{overflow-wrap:anywhere}
+#lanCard .roomEntry button{padding:.4em .6em;font-size:14px;min-width:0}
+#lanCard .wide{width:100%}
+#lanCard .playerName,#lanCard .keyColor{color:var(--green)}
+#lanCard .ready{color:var(--green)}
+#lanCard .empty{text-align:center;padding:40px 15px;border:1px dashed var(--line);background:#091522;line-height:1.75}
+#lanCard .netActions{justify-content:flex-end;margin-top:16px}
+#lanCard .netActions .backBtn{margin-right:auto}
+.sidePanel{background:linear-gradient(165deg,#19577566,#102132aa);border-top:3px solid var(--cyan);padding:0 16px 8px;min-width:0}
+.sidePanel.red{background:linear-gradient(165deg,#8e203d59,#251728aa);border-color:var(--red)}
+.sidePanel h3{font-size:17px;margin:13px 0;color:var(--cyan)}
+.sidePanel.red h3{color:var(--red)}
+.seat{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:clamp(43px,6.6vh,56px);border-top:1px solid var(--line);font-size:.94em}
+.seat small{color:#bbc6d5;white-space:nowrap}
+.seat .role{color:#ffdc6b}
+#lanAlert,#countdown,#capture{position:fixed;left:50%;transform:translateX(-50%);z-index:10;color:var(--green);background:#051320f5;border:1px solid #a5caed66;font-weight:700;padding:12px 24px;text-align:center}
+#lanAlert{bottom:7vh;max-width:92vw;pointer-events:none}
+#countdown{top:35%;border:0;pointer-events:none;font:bold 74px Bahnschrift,Arial;min-width:160px;background:#0008}
+#countdown small{font:600 16px "Microsoft YaHei",sans-serif;display:block;color:white}
+#capture{top:65%;color:#06121e;background:var(--green);font-size:18px}
+#capture:active{transform:translateX(-50%)}
+#lanCard .mapStrip{display:flex;align-items:center;gap:18px;border:1px solid var(--line);margin:14px 0;padding-right:12px;background:#0a1622}
+.mapStrip .map{width:26%;height:84px!important;border:0;pointer-events:none;flex:none}
+#lanCard .matchScore{font:bold 32px Bahnschrift,Arial;margin-top:7px}
+#lanCard .matchScore b{font-size:14px;letter-spacing:.04em}
+#lanCard .timerHint{text-align:center;font-size:14px;margin-bottom:12px}
+@media(max-width:800px){
+ .roomEntry{grid-template-columns:1fr .9fr 50px 82px;padding:10px}
+ #lanCard .map{font-size:13px}
+ #lanCard .button,#lanCard .primary{padding:.65em .78em;font-size:14px}
+ .seat{font-size:13px}
+}
+@media(max-width:580px){
+ .modes .primary{font-size:1.2em}
+ .netCols{grid-template-columns:1fr}
+ .roomEntry{grid-template-columns:1fr 1fr;font-size:14px}
+ #lanCard h2{font-size:24px}
+ #lanCard .map{font-size:12px}
+ #lanCard .mapStrip .map{display:none}
+ #lanCard .mapStrip{padding:12px}
+ #lanCard .seat{min-height:38px}
+}
+
 </style></head><body>
 <canvas id="view" hidden></canvas>
 <div id="lobby"><div class="shell">
@@ -178,7 +247,7 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 <div class="choices" id="maps"></div>
 <div class="label">对战难度 <span class="en">DIFFICULTY</span></div>
 <div class="choices" id="levels"></div>
-<button class="primary" id="start">开始对战 <i data-icon="next"></i></button>
+<div class="modes"><button class="primary" id="start">单机对战 <i data-icon="next"></i></button><button id="online" class="primary"><i data-icon="team"></i> 联机对战</button></div>
 </section></main>
 <footer><span><kbd>WASD</kbd>移动</span><span><kbd>SPACE</kbd>跳跃</span><span><kbd>SHIFT</kbd>蹲下</span><span><kbd>1–4</kbd>切换武器</span><span><kbd>E</kbd>拾取</span><span><kbd>TAB</kbd>商店</span><span><i data-icon="mouse"></i>射击 / 投掷</span><span class="en">SYSTEM ONLINE</span></footer>
 </div></div>
@@ -196,13 +265,17 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 <svg id="marker" viewBox="-20 -20 40 40"><path stroke="currentColor" stroke-width="3" d="M-14-14l7 7m14 14l7 7M-14 14l7-7M7-7l7-7"/></svg>
 <div id="notice"></div><div id="respawn" hidden></div></div>
 <div class="cover" id="helpPanel" hidden><section class="panel"><h2>操作说明</h2>
-<p>你和两名电脑队友组成蓝队，对抗红队的三名电脑对手。每次击败敌人得 1 分，个人获得 300 金币。3 分钟后总分高的队伍获胜。</p>
-<div id="keys"></div><p>右键单击开镜，再点一次退出。按 4 选中炸弹，移动鼠标调整弧线，左键投出一枚。每局自带 1 枚，最多携带 3 枚。</p><p>每人只能携带一把主枪。买新枪会丢下旧枪，小地图上的绿色菱形表示可拾取的本队掉落物。靠近按 E 拾取或交换，队友也会捡枪。</p><p>被击败后 3 秒重生，保留你的装备。打开商店会暂停对战，本局结束后重置。</p>
+<p>单机模式与电脑进行 3v3，限时 3 分钟。联机模式支持 3v3 和 5v5 真人对战。每次击败敌人得 1 分，个人获得 300 金币，时间结束时总分高的队伍获胜。</p>
+<div id="keys"></div><p>右键单击开镜，再点一次退出。按 4 选中炸弹，移动鼠标调整弧线，左键投出一枚。每局自带 1 枚，最多携带 3 枚。</p><p>每人只能携带一把主枪。买新枪会丢下旧枪，小地图上的绿色菱形表示可拾取的本队掉落物。靠近按 E 拾取或交换，队友也会捡枪。</p><p>被击败后 3 秒重生，保留你的装备。联机时打开商店或菜单不会暂停对战。</p>
 <button class="primary" id="got">知道了</button></section></div>
 <div id="shop" class="cover" hidden><section class="panel"><div class="bar"><h2>武器商店</h2><span id="wallet" class="gold"></span></div><p id="shopInfo"></p><div id="goods"></div><button class="primary" id="closeShop">返回对战　[ TAB ]</button></section></div>
 <div class="cover" id="pause" hidden><section class="panel"><div class="eyebrow">PAUSED</div><h2>对战暂停</h2><p id="where"></p><label class="bar">鼠标灵敏度<input id="sens" type="range" min="3" max="25" value="10"></label><label class="bar">音乐音量<input id="volume" type="range" min="0" max="100" value="45"></label><button class="primary" id="resume">继续对战</button><div class="row"><button class="button" id="pauseMusic"></button><button class="button" id="pauseSound"></button></div><button class="button back">返回大厅</button></section></div>
 <div class="cover" id="result" hidden><section class="panel"><div class="eyebrow">MATCH REPORT</div><h2 id="outcome"></h2><div id="summary"></div><p id="details"></p><button id="again" class="primary">再来一局</button><button class="button back">返回大厅</button></section></div>
 <div class="cover" id="error" hidden><section class="panel"><h2>无法启动 3D 画面</h2><p>请在电脑上使用支持 WebGL 的 Chrome 或 Edge，并开启浏览器的图形加速。</p><button class="button back">返回大厅</button></section></div>
+<div id="lan" class="cover" hidden><section id="lanCard" class="panel"></section></div>
+<div id="lanAlert" role="status" hidden></div>
+<div id="countdown" hidden></div>
+<button id="capture" hidden>点击进入对战</button>
 <script>/*
 The MIT License
 
@@ -235,6 +308,270 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 'use strict';
+const rules={
+  "maps": [
+    [
+      [
+        -6,
+        13,
+        7,
+        3,
+        3
+      ],
+      [
+        8,
+        12,
+        3,
+        7,
+        3
+      ],
+      [
+        1,
+        9,
+        3,
+        2,
+        1.18
+      ],
+      [
+        -13,
+        7,
+        3,
+        7,
+        3
+      ],
+      [
+        -6,
+        4,
+        3,
+        3,
+        1.18
+      ],
+      [
+        12,
+        3,
+        4,
+        2,
+        1.18
+      ],
+      [
+        -2.8,
+        0,
+        3,
+        6,
+        3
+      ],
+      [
+        5,
+        2,
+        3,
+        2,
+        1.18
+      ]
+    ],
+    [
+      [
+        -8,
+        14,
+        4,
+        4,
+        4
+      ],
+      [
+        6,
+        13,
+        6,
+        2,
+        1.18
+      ],
+      [
+        13,
+        10,
+        3,
+        6,
+        3.4
+      ],
+      [
+        -12,
+        6,
+        7,
+        2,
+        1.18
+      ],
+      [
+        -2.5,
+        8,
+        6,
+        3,
+        3.4
+      ],
+      [
+        6,
+        5,
+        3,
+        3,
+        3.4
+      ],
+      [
+        9,
+        0,
+        6,
+        3,
+        3.4
+      ],
+      [
+        -2,
+        1.5,
+        2.8,
+        2.8,
+        1.18
+      ]
+    ],
+    [
+      [
+        -10,
+        13,
+        9,
+        3,
+        3.3
+      ],
+      [
+        7,
+        14,
+        4,
+        2,
+        1.18
+      ],
+      [
+        1,
+        10,
+        3,
+        4,
+        3.3
+      ],
+      [
+        12,
+        7,
+        3,
+        6,
+        3.3
+      ],
+      [
+        -6,
+        7,
+        3,
+        3,
+        1.18
+      ],
+      [
+        -12,
+        2,
+        5,
+        3,
+        1.18
+      ],
+      [
+        4,
+        2,
+        3,
+        6,
+        3.3
+      ],
+      [
+        -1,
+        3,
+        2,
+        2,
+        1.18
+      ]
+    ]
+  ],
+  "weapons": [
+    {
+      "name": "脉冲手枪",
+      "cap": 12,
+      "damage": 36,
+      "gap": 0.245,
+      "reload": 1.12
+    },
+    {
+      "name": "小刀",
+      "cap": null,
+      "damage": 75,
+      "gap": 0.4,
+      "reload": 0
+    },
+    {
+      "name": "疾风冲锋枪",
+      "cap": 32,
+      "damage": 23,
+      "gap": 0.085,
+      "reload": 1.4,
+      "cost": 300,
+      "desc": "高速连发　·　32 发"
+    },
+    {
+      "name": "烈焰步枪",
+      "cap": 28,
+      "damage": 39,
+      "gap": 0.122,
+      "reload": 1.55,
+      "cost": 600,
+      "desc": "稳定连发　·　28 发"
+    },
+    {
+      "name": "星轨狙击枪",
+      "cap": 6,
+      "damage": 115,
+      "gap": 0.94,
+      "reload": 1.88,
+      "cost": 900,
+      "desc": "高倍瞄准　·　6 发",
+      "zoom": 37
+    },
+    {
+      "name": "碎星霰弹枪",
+      "cap": 8,
+      "damage": 21,
+      "gap": 0.69,
+      "reload": 1.6,
+      "cost": 450,
+      "desc": "七束散射　·　8 发",
+      "effect": "spread",
+      "zoom": 15
+    },
+    {
+      "name": "电弧脉冲枪",
+      "cap": 18,
+      "damage": 32,
+      "gap": 0.22,
+      "reload": 1.38,
+      "cost": 750,
+      "desc": "连锁电击　·　18 发",
+      "effect": "arc"
+    },
+    {
+      "name": "虹吸能量枪",
+      "cap": 16,
+      "damage": 32,
+      "gap": 0.235,
+      "reload": 1.48,
+      "cost": 900,
+      "desc": "命中回血　·　16 发",
+      "effect": "heal"
+    },
+    {
+      "name": "彗尾机枪",
+      "cap": 80,
+      "damage": 22,
+      "gap": 0.075,
+      "reload": 2.55,
+      "cost": 1050,
+      "desc": "持续连发　·　80 发",
+      "effect": "comet",
+      "zoom": 17
+    }
+  ]
+};
 const $=id=>document.getElementById(id);
 const icons={
  keyboard:'<rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.1M9 9h.1M13 9h.1M17 9h.1M5 12h.1M9 12h.1M13 12h.1M17 12h.1M8 15h8"/>',
@@ -437,11 +774,7 @@ const palettes=[
  ['#0c103e','#75459d','#333456','#334578','#633b78','#fd45ca','#252442']
 ];
 // The center, side lanes and low cover are mirrored for equal spawn access.
-const layouts=[
- [[-6,13,7,3,3],[8,12,3,7,3],[1,9,3,2,1.18],[-13,7,3,7,3],[-6,4,3,3,1.18],[12,3,4,2,1.18],[-2.8,0,3,6,3],[5,2,3,2,1.18]],
- [[-8,14,4,4,4],[6,13,6,2,1.18],[13,10,3,6,3.4],[-12,6,7,2,1.18],[-2.5,8,6,3,3.4],[6,5,3,3,3.4],[9,0,6,3,3.4],[-2,1.5,2.8,2.8,1.18]],
- [[-10,13,9,3,3.3],[7,14,4,2,1.18],[1,10,3,4,3.3],[12,7,3,6,3.3],[-6,7,3,3,1.18],[-12,2,5,3,1.18],[4,2,3,6,3.3],[-1,3,2,2,1.18]]
-];
+const layouts=rules.maps;
 function group(parent,x=0,y=0,z=0){let g=new T.Group();parent.add(g);g.position.set(x,y,z);return g}
 function material(color,glow=false){
  let key=color+glow;
@@ -853,7 +1186,8 @@ function drawWorld(dt){
  }
  for(let a of units.slice(1)){
  const {g,body,legs}=a.mesh;g.visible=a.hp>0;if(!g.visible)continue;
- g.position.set(a.x,0,a.z);g.rotation.y=a.yaw;
+ g.position.set(a.x,a.y,a.z);g.rotation.y=a.yaw;
+ body.scale.y=1-a.duck*.37;
  legs[0].rotation.x=Math.sin(a.step)*.53;legs[1].rotation.x=-legs[0].rotation.x;
  body.position.y=.045*Math.abs(Math.sin(a.step));body.rotation.x=a.cd>.32?.04:0;
  }
@@ -876,17 +1210,8 @@ function drawWorld(dt){
  if(player.hp>0){renderer.clearDepth();renderer.render(arms,eye)}
 }
 
-const weapons=[
- {name:'脉冲手枪',cap:12,damage:36,gap:.245,reload:1.12},
- {name:'小刀',cap:Infinity,damage:75,gap:.4,reload:0},
- {name:'疾风冲锋枪',cap:32,damage:23,gap:.085,reload:1.4,cost:300,desc:'高速连发　·　32 发'},
- {name:'烈焰步枪',cap:28,damage:39,gap:.122,reload:1.55,cost:600,desc:'稳定连发　·　28 发'},
- {name:'星轨狙击枪',cap:6,damage:115,gap:.94,reload:1.88,cost:900,desc:'高倍瞄准　·　6 发',zoom:37},
- {name:'碎星霰弹枪',cap:8,damage:21,gap:.69,reload:1.6,cost:450,desc:'七束散射　·　8 发',effect:'spread',zoom:15},
- {name:'电弧脉冲枪',cap:18,damage:32,gap:.22,reload:1.38,cost:750,desc:'连锁电击　·　18 发',effect:'arc'},
- {name:'虹吸能量枪',cap:16,damage:32,gap:.235,reload:1.48,cost:900,desc:'命中回血　·　16 发',effect:'heal'},
- {name:'彗尾机枪',cap:80,damage:22,gap:.075,reload:2.55,cost:1050,desc:'持续连发　·　80 发',effect:'comet',zoom:17}
-];
+const weapons=rules.weapons;
+weapons[1].cap=Infinity;
 const bombPrice=150,bombMax=3,BOMB=weapons.length;
 weapons.push({name:'脉冲炸弹',cap:bombMax});
 const item=id=>({id,ammo:weapons[id].cap});
@@ -1042,7 +1367,7 @@ function viewDirection(){
 function cast(origin,direction,reach,size){
  let limit=Math.min(reach,wall(origin,direction)),hit=null;
  for(let a of units){
- if(!a.team||a.hp<=0)continue;
+ if(a.team===player.team||a.hp<=0)continue;
  let dist=rayBox(origin,direction,a.x,0,a.z,size,2,size);
  if(dist<limit){limit=dist;hit=a}
  }
@@ -1241,13 +1566,13 @@ function radar(){
  c.fillStyle='#2542568a';c.fillRect(-X,-Z,2*X,2*Z);
  for(let b of boxes){c.fillStyle=b.h>2?'#bacdd991':'#c0d1dc52';c.fillRect(b.x-b.w/2,b.z-b.d/2,b.w,b.d)}
  c.fillStyle='#c1fa39';
- for(const d of drops)if(!d.owner.team){
+ for(const d of drops)if(d.owner.team===player.team){
  c.save();c.translate(d.x,d.z);c.rotate(Math.PI/4);c.fillRect(-.56,-.56,1.12,1.12);c.restore()
  }
  c.save();c.translate(player.x,player.z);c.rotate(-player.yaw);
  c.fillStyle='#c2fa3938';c.beginPath();c.moveTo(0,0);c.lineTo(-7,-7);c.lineTo(7,-7);c.fill();
  c.fillStyle='#c1fa39';c.beginPath();c.moveTo(0,-1.38);c.lineTo(.97,.97);c.lineTo(0,.63);c.lineTo(-.97,.97);c.fill();c.restore();
- for(let a of units.slice(1))if(a.hp&&(!a.team||distance(a,player)<9||visible(player,a))){
+ for(let a of units.slice(1))if(a.hp&&(a.team===player.team||distance(a,player)<9||visible(player,a))){
  c.fillStyle=colors[a.team];c.beginPath();c.arc(a.x,a.z,.76,0,Math.PI*2);c.fill();
  }
  c.restore()
@@ -1281,14 +1606,14 @@ function updateHud(){
  if(reloadTime>0&&noticeTime<=0)$('notice').textContent='换弹中…';
  $('reticle').hidden=player.hp<=0;
  feed=feed.filter(f=>elapsed-f.t<4.3);
- let who=a=>'<span style="color:'+colors[a.team]+'">'+a.name+'</span>';
+ let who=a=>'<span style="color:'+colors[a.team]+'">'+esc(a.name)+'</span>';
  let html=feed.map(f=>'<div>'+who(f.a)+'<b>击败</b>'+who(f.b)+'</div>').join('');
  if($('feed').dataset.last!==html){$('feed').innerHTML=html;$('feed').dataset.last=html}
  radar()
 }
 function tags(){
  for(let a of units.slice(1)){
- let tag=a.tag,v=new V(a.x,2.21,a.z).project(cam);
+ let tag=a.tag,v=new V(a.x,a.y+2.21-.73*a.duck,a.z).project(cam);
  tag.hidden=!a.hp||!player.hp||v.z>=1||v.z<=-1||Math.abs(v.x)>1||Math.abs(v.y)>1||!visible(player,a);
  if(tag.hidden)continue;
  tag.style.left=(v.x*50+50)+'%';tag.style.top=(50-v.y*50)+'%';tag.style.setProperty('--life',a.hp+'%');
@@ -1297,6 +1622,7 @@ function tags(){
 function frame(now){
  requestAnimationFrame(frame);if(mode!=='play')return;
  let delta=Math.max(0,(now-lastFrame)*.001),dt=Math.min(.5,delta);lastFrame=now;
+ if(net){renderNet(dt,now);return}
  if(delta>dt)timeLeft=Math.max(0,timeLeft-delta+dt);
  if(!dt)return;
  let n=Math.ceil(dt*90);
@@ -1308,6 +1634,7 @@ requestAnimationFrame(frame);
 function resetInput(){held.clear();shoot=aim=false}
 function show(state){
  mode=state;resetInput();
+ if(net){$('capture').hidden=true;pushInput()}
  syncMusic();
  for(let s of ['lobby','shop','pause','result','error'])$(s).hidden=state!==s;
  $('hud').hidden=state!=='play';$('view').hidden=state==='lobby'||state==='error';
@@ -1322,7 +1649,7 @@ function resume(){
 }
 function pause(){
  if(mode!=='play')return;
- $('where').textContent=mapNames[stage]+'　/　'+levels[level]+'　/　剩余 '+clockText(timeLeft);
+ $('where').textContent=mapNames[stage]+'　/　'+(net?'联机对战仍在进行':levels[level])+'　/　剩余 '+clockText(timeLeft);
  show('pause')
 }
 function start(){
@@ -1359,6 +1686,7 @@ function shop(){
  show('shop');$('wallet').textContent='◈ '+coins+' 金币';$('goods').replaceChildren();
  const primary=player.kit[2],bombs=player.kit[3].ammo;
  $('shopInfo').textContent=primary?'3 号栏已有'+weapons[primary.id].name+'，购买新枪会将它留在原地。':'3 号栏为空，购买后自动装备。每人只能携带一把主枪。';
+ if(net)$('shopInfo').textContent+=' 联机对战仍在进行。';
  const ids=[2,5,3,6,4,7,8];
  ids.forEach(i=>{
  let w=weapons[i],bought=primary?.id===i,row=document.createElement('div');row.className='item';
@@ -1367,6 +1695,7 @@ function shop(){
  let b=document.createElement('button');b.className='button';b.disabled=current===i||(!bought&&coins<w.cost);
  b.textContent=current===i?'已装备':bought?'装备':'◈ '+w.cost;
  b.onclick=()=>{
+ if(net){send('buy',{value:i});return}
  if(!bought){if(coins<w.cost)return;coins-=w.cost;replacePrimary(player,item(i))}
  else equip(2);
  notify('已装备 '+w.name+(primary&&!bought?'　·　已丢下 '+weapons[primary.id].name:''));shop()
@@ -1377,19 +1706,21 @@ function shop(){
  let buy=document.createElement('button');buy.className='button';buy.disabled=bombs>=bombMax||coins<bombPrice;
  buy.textContent=bombs>=bombMax?'已满':'◈ '+bombPrice;
  buy.onclick=()=>{
+ if(net){send('buy',{value:BOMB});return}
  if(coins<bombPrice||bombs>=bombMax)return;
  coins-=bombPrice;player.kit[3].ammo++;beep(640);notify('脉冲炸弹 +1');shop()
  };
  row.append(buy);$('goods').append(row)
 }
 $('start').onclick=$('again').onclick=start;$('resume').onclick=$('closeShop').onclick=resume;
-document.querySelectorAll('.back').forEach(b=>b.onclick=()=>show('lobby'));
+document.querySelectorAll('.back').forEach(b=>b.onclick=()=>net?send('leave'):show('lobby'));
 document.addEventListener('pointerlockchange',()=>{
  let was=locked;locked=!!document.pointerLockElement;
+ if(locked)$('capture').hidden=true;
  if(locked&&mode!=='play')document.exitPointerLock();
- if(!locked&&was&&mode==='play')pause()
+ if(!locked&&was&&mode==='play'&&(!net||net.started))pause()
 });
-window.addEventListener('blur',()=>{resetInput();pause()});
+window.addEventListener('blur',()=>{resetInput();if(!net||net.started)pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('contextmenu',e=>{if(mode==='play')e.preventDefault()});
 window.addEventListener('keydown',e=>{
@@ -1397,6 +1728,7 @@ window.addEventListener('keydown',e=>{
  if(e.code==='Escape')$('helpPanel').hidden=true;
  return
  }
+ if(net&&!net.started)return;
  if(e.code==='Tab'&&(mode==='play'||mode==='shop')){
  e.preventDefault();if(!e.repeat){if(mode==='shop')resume();else shop()}return
  }
@@ -1408,6 +1740,7 @@ window.addEventListener('keydown',e=>{
  if(hotkey||['Space','KeyW','KeyA','KeyS','KeyD','KeyQ','KeyR','KeyE','ShiftLeft','ShiftRight'].includes(e.code))e.preventDefault();
  held.add(e.code);
  if(e.repeat||!player.hp)return;
+ if(net){netKey(e.code,hotkey);return}
  if(e.code==='Space'&&player.vy===0){player.vy=8.35;beep(110,.13,.03)}
  if(hotkey)equip(Number(hotkey[1])-1);
  if(e.code==='KeyQ')cycleGear();
@@ -1423,15 +1756,375 @@ window.addEventListener('mousemove',e=>{
  player.yaw-=e.movementX*factor;pitch=clamp(pitch-e.movementY*factor,-1.4,1.4)
 });
 $('view').addEventListener('mousedown',e=>{
- if(mode!=='play')return;
+ if(mode!=='play'||(net&&!net.started))return;
  lock();
  if(e.button===0&&player.hp){
+ if(net){shoot=slot!==3;pushInput('click');return}
  if(slot===3)launchPulse();
  else{shoot=true;fire()}
  }
  if(e.button===2&&player.hp&&slot!==3&&current!==1)aim=!aim
 });
-window.addEventListener('mouseup',e=>{if(e.button===0)shoot=false});
+window.addEventListener('mouseup',e=>{if(e.button===0){shoot=false;if(net)pushInput()}});
+
+// Native WebSocket client. Only the Flask-served page enables the LAN transport.
+const lanEnabled=document.documentElement.dataset.riftLan==='yes';
+let socket=null,net=null,myId,myName='',room=null,roomList=[],onlineCount=0,dialog='',toastTimer,reportTimer;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const formatMode=size=>size+'V'+size;
+const member=()=>room?.members.find(m=>m.id===myId);
+function alertLan(text){
+ clearTimeout(toastTimer);$('lanAlert').textContent=text;$('lanAlert').hidden=false;
+ toastTimer=setTimeout(()=>$('lanAlert').hidden=true,2900)
+}
+function send(type,props={}){
+ if(socket?.readyState===WebSocket.OPEN)socket.send(JSON.stringify({type,...props}))
+}
+function trigger(id,fn){if($(id))$(id).onclick=fn}
+function panel(kind,title,body,compact=false){
+ dialog=kind;
+ $('lan').hidden=false;$('lanCard').classList.toggle('compact',compact);
+ $('lanCard').innerHTML=`<div class="eyebrow">RIFT OPS　/　LAN</div><h2>${esc(title)}</h2>${body}`;
+ $('lan').scrollTop=0
+}
+function disconnect(){
+ clearInterval(reportTimer);
+ const ws=socket;socket=null;if(ws)ws.close();
+ room=null;myId=null;dialog='';roomList=[];endView();
+ $('lan').hidden=true;$('lanAlert').hidden=true
+}
+function signIn(reason=''){
+ let saved=myName;
+ try{saved=saved||localStorage.getItem('rift.nickname')||''}catch{}
+ panel('name',myId?'修改昵称':'联机对战',`
+ <p>${esc(reason||'使用同一局域网内的昵称，和同学一起组队。')}</p>
+ <form id="loginForm"><label>玩家昵称<input id="nickname" required maxlength="12" autocomplete="off" placeholder="输入 1 至 12 个字符" value="${esc(saved)}"></label>
+ <div class="row netActions"><button type="button" class="button backBtn" id="cancelName">返回</button>
+ <button class="primary" id="loginBtn">${myId?'保存昵称':'进入大厅'}</button></div></form>`,true);
+ trigger('cancelName',()=>myId?showList():disconnect());
+ $('nickname').focus();$('nickname').select();
+ $('loginForm').onsubmit=e=>{
+ e.preventDefault();
+ let name=$('nickname').value.trim();
+ if(!name)return alertLan('请输入昵称');
+ if(myId)return send('hello',{name});
+ $('loginBtn').disabled=true;$('loginBtn').textContent='连接中…';
+ const ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/rift');
+ socket=ws;
+ const timeout=setTimeout(()=>{if(socket===ws&&!myId)ws.close()},9000);
+ ws.onopen=()=>send('hello',{name});
+ ws.onmessage=e=>{
+ if(socket!==ws)return;
+ const msg=JSON.parse(e.data);
+ if(msg.type==='welcome'||msg.type==='error')clearTimeout(timeout);
+ handlePacket(msg)
+ };
+ ws.onclose=()=>{
+ clearTimeout(timeout);if(socket!==ws)return;
+ disconnect();signIn('与老师电脑的连接已断开，请确认服务器正在运行，再重新进入。')
+ }
+ }
+}
+trigger('online',()=>{
+ beep();
+ if(lanEnabled)return signIn();
+ panel('offline','需要局域网服务器',`<p>请在老师电脑上双击“启动游戏服务器.bat”，再使用同一网络内的电脑打开窗口中显示的学生访问地址。</p>
+ <p>当前是独立网页版，可以直接体验单机对战。</p><button id="staticBack" class="primary wide">返回主界面</button>`,true);
+ trigger('staticBack',disconnect)
+});
+function showList(){
+ panel('list','联机大厅',`<div class="bar" style="margin-top:12px">
+ <span><strong class="playerName">${esc(myName)}</strong>　<span id="population"></span></span>
+ <div class="row"><button id="rename" class="button">修改昵称</button><button class="button" id="goHome">返回主界面</button></div></div>
+ <div id="roomList"></div><div class="row netActions">
+ <button id="refresh" class="button backBtn">刷新列表</button>
+ <button id="quick" class="button">快速加入</button><button class="primary" id="create">创建房间 ${icon('next')}</button></div>`);
+ trigger('goHome',disconnect);trigger('rename',()=>signIn());
+ trigger('refresh',()=>send('list'));trigger('quick',()=>send('quick'));trigger('create',()=>settingsForm(false));
+ drawList()
+}
+function drawList(){
+ $('population').textContent=onlineCount+' 人在线　·　'+roomList.length+' 个房间';
+ const states={count:'倒计时',play:'对战中',result:'结算中'};
+ $('roomList').innerHTML=roomList.map(r=>`<article class="roomEntry"><div><strong>${esc(r.title)}</strong>
+ <small>#${r.code}　${r.locked?'密码房':'公开房'}</small></div>
+ <div>${mapNames[r.map]}<small>${formatMode(r.size)}　·　${r.minutes} 分钟</small></div>
+ <b>${r.count}/${2*r.size}</b><button class="button join" data-room="${r.code}" ${r.phase!=='wait'||r.count===2*r.size?'disabled':''}>
+ ${states[r.phase]||(r.count===r.size*2?'已满':'加入房间')}</button></article>`).join('')||
+ '<div class="empty"><h3>还没有房间</h3><p>创建一个房间，邀请同学加入。</p></div>';
+ document.querySelectorAll('.join').forEach(b=>b.onclick=()=>{
+ const r=roomList.find(r=>r.code===b.dataset.room);
+ if(!r.locked)return send('join',{code:r.code});
+ panel('password','加入房间',`<p>#${r.code}　${esc(r.title)}</p><form id="joinForm"><label>房间密码<input required type="password" maxlength="24" id="enterPass" autocomplete="off"></label>
+ <div class="row netActions"><button type="button" class="button" id="cancelPass">返回</button><button class="primary">加入</button></div></form>`,true);
+ $('enterPass').focus();trigger('cancelPass',showList);
+ $('joinForm').onsubmit=e=>{e.preventDefault();send('join',{code:r.code,password:$('enterPass').value})}
+ })
+}
+function settingsForm(editing){
+ settingsSent=false;
+ let selected=editing?room.map:stage;
+ panel('settings',editing?'房间设置':'创建房间',`<form id="roomForm" style="margin-top:20px">
+ ${editing?'<span class="sub">变更设置后，所有成员需要重新准备。</span>':`<div class="netCols"><label>房间名称<input id="titleInput" required maxlength="22" value="${esc(myName)}的房间"></label>
+ <label>房间密码（可选）<input id="createPass" type="password" autocomplete="new-password" maxlength="24" placeholder="留空创建公开房"></label></div>`}
+ <div class="netCols"><label>对战模式<select id="netSize"><option value="3">3V3　·　6 人</option><option value="5">5V5　·　10 人</option></select></label>
+ <label>对战时间<select id="netMinutes">${[3,5,10].map(n=>'<option value="'+n+'">'+n+' 分钟</option>').join('')}</select></label></div>
+ <div><div class="label">选择地图 <span class="en">MAP SELECT</span></div><div class="choices" id="netMaps"></div></div>
+ <div class="row netActions"><button id="cancelSettings" type="button" class="button backBtn">取消</button><button id="confirmRoom" class="primary">${editing?'保存设置':'确认创建'}</button></div></form>`);
+ if(editing){$('netSize').value=room.size;$('netMinutes').value=room.minutes}
+ Array.from($('maps').children).forEach((map,i)=>{
+ const b=map.cloneNode(true);b.type='button';b.onclick=()=>{selected=i;choose('netMaps',i);beep()};
+ $('netMaps').append(b)
+ });
+ choose('netMaps',selected);
+ trigger('cancelSettings',editing?showRoom:showList);
+ $('roomForm').onsubmit=e=>{
+ e.preventDefault();let config={size:+$('netSize').value,map:selected,minutes:+$('netMinutes').value};
+ if(!editing)Object.assign(config,{title:$('titleInput').value,password:$('createPass').value});
+ settingsSent=editing;
+ send(editing?'edit':'create',config)
+ }
+}
+function showRoom(){
+ const r=room,me=member(),host=r.host===myId,playing=r.count===r.size*2&&r.members.every(u=>u.ready);
+ const slots=t=>{
+ const members=r.members.filter(m=>m.team===t);
+ return `<section class="sidePanel ${t?'red':''}"><h3>${t?'红':'蓝'}队　${members.length} / ${r.size}</h3>${Array.from({length:r.size},(_,i)=>{
+ const p=members[i];
+ return p?`<div class="seat"><strong class="${p.id===myId?'keyColor':''}">${esc(p.name)}${p.id===myId?'（你）':''}</strong>
+ <small class="${p.id===r.host?'role':p.ready?'ready':''}">${p.id===r.host?'房主':p.ready?'✓ 已准备':'未准备'}</small></div>`:'<div class="seat"><small>＋　等待加入</small></div>'
+ }).join('')}</section>`
+ };
+ panel('room',r.title,`<div class="mapStrip"><div class="map" style="--y:${[.5,50,99.5][r.map]}%"></div>
+ <div style="flex:1"><b class="keyColor">房间 #${r.code}</b>　${r.locked?'密码房':'公开房'}
+ <span class="sub">${mapNames[r.map]}　·　${formatMode(r.size)}　·　${r.minutes} 分钟</span></div>
+ ${host?'<button id="settings" class="button">房间设置</button>':''}</div>
+ <div class="netCols">${slots(0)}${slots(1)}</div>
+ <p class="timerHint">${playing?'全员已准备，等待房主开始对战':r.count<r.size*2?'还差 '+(r.size*2-r.count)+' 人，邀请同学从大厅加入':'已准备 '+r.members.filter(m=>m.ready).length+' / '+r.count+'，等待全员准备'}</p>
+ <div class="row netActions"><button class="button backBtn" id="leave">退出房间</button>
+ ${host?'<button class="button" id="shuffle">重新分队</button>':''}
+ <button class="button" id="switchTeam" ${r.members.filter(m=>m.team!==me.team).length>=r.size?'disabled':''}>切换阵营</button>
+ ${host?`<button id="begin" class="primary" ${playing?'':'disabled'}>开始对战</button>`:`<button class="primary" id="ready">${me.ready?'取消准备':'准备'}</button>`}</div>`);
+ trigger('leave',()=>send('leave'));trigger('switchTeam',()=>send('team'));trigger('ready',()=>send('ready'));
+ trigger('begin',()=>send('begin'));trigger('shuffle',()=>send('shuffle'));trigger('settings',()=>settingsForm(true))
+}
+function showReport(result){
+ const r=room,rows=result.rows;
+ const sides=[0,1].map(t=>`<section class="sidePanel ${t?'red':''}"><h3>${t?'红队':'蓝队'}　${result.score[t]} 分</h3>
+ <div class="seat"><small>昵称</small><small>击杀 / 死亡</small></div>
+ ${rows.filter(p=>p.team===t).map(p=>`<div class="seat"><strong class="${p.id===myId?'keyColor':''}">${esc(p.name)}${p.online?'':' · 离线'}</strong><b>${p.kills} / ${p.deaths}</b></div>`).join('')}</section>`).join('');
+ const outcome=result.score[0]===result.score[1]?'双方平局':result.score[0]>result.score[1]?'蓝队胜利':'红队胜利';
+ panel('report',outcome,`<p>${mapNames[r.map]}　·　${formatMode(r.size)}　　 <strong class="gold">MVP　${esc(rows[0].name)}　${rows[0].kills} 击杀</strong></p>
+ <div class="netCols">${sides}</div><div class="row netActions"><button class="button backBtn" id="exitReport">退出房间</button><small id="reportTime"></small><button id="newRound" class="primary" ${myId===r.host?'':'hidden'}>返回房间</button></div>`);
+ trigger('exitReport',()=>send('leave'));trigger('newRound',()=>send('return'));
+ let end=Date.now()+15000;
+ const update=()=>{if($('reportTime'))$('reportTime').textContent=Math.max(0,Math.ceil((end-Date.now())/1000))+' 秒后返回原房间'};
+ update();clearInterval(reportTimer);reportTimer=setInterval(update,500)
+}
+function handlePacket(m){
+ switch(m.type){
+ case 'welcome':
+ myId=m.id;myName=m.name;try{localStorage.setItem('rift.nickname',myName)}catch{}
+ showList();break;
+ case 'list':
+ onlineCount=m.online;roomList=m.rooms;
+ if(room){room=null;endView();showList()}
+ else if(dialog==='list')drawList();
+ break;
+ case 'error':
+ settingsSent=false;
+ if(dialog==='name'&&!myId){const ws=socket;socket=null;ws.close();$('loginBtn').disabled=false;$('loginBtn').textContent='进入大厅'}
+ alertLan(m.text);break;
+ case 'room':
+ room=m;
+ if(m.phase==='wait'){
+ if(net||dialog==='report')endView();
+ if(dialog!=='settings'||$('titleInput')||myId!==m.host||settingsSent)showRoom()
+ }else if(m.phase==='count'&&!net)beginView();
+ else if(m.phase==='result'&&$('newRound'))$('newRound').hidden=myId!==m.host;
+ break;
+ case 'count':
+ if(net&&net.count!==m.seconds){
+ net.count=m.seconds;beep(420,.095);
+ $('countdown').innerHTML=m.seconds+'<small>你在'+(player.team?'红队':'蓝队')+'</small>';$('countdown').hidden=false
+ }
+ break;
+ case 'snapshot':if(net)applyFrame(m);break;
+ case 'depart':if(net)alertLan((net.people.get(m.id)?.name||'队员')+' 已离开对局');break;
+ case 'report':endView();showReport(m);beep(640,.45);break
+ }
+}
+let settingsSent=false;
+document.addEventListener('keydown',e=>{
+ if(e.code!=='Escape'||$('lan').hidden)return;
+ if(dialog==='password'||(dialog==='settings'&&!room))showList();
+ else if(dialog==='settings')showRoom();
+ else if(dialog==='name'&&myId)showList();
+ else if(['offline','name','list'].includes(dialog))disconnect()
+});
+
+
+function beginView(){
+ dialog='';$('lan').hidden=true;
+ net={started:false,people:new Map(),orbs:new Map(),oldStage:stage,stamp:0,lastSent:0};
+ stage=room.map;
+ try{
+ setupWorld();
+ const me=member(),roster=[me,...room.members.filter(u=>u.id!==myId)];
+ $('tags').replaceChildren();
+ units=roster.map((u,i)=>{
+ const [x,z]=u.start;
+ const a=unit(x,z,u.team,u.name,i?u.id:0);
+ a.uid=u.id;
+ if(i){
+ const tag=document.createElement('div');tag.className='tag';tag.style.color=colors[a.team];
+ tag.textContent=u.name;tag.append(document.createElement('i'));$('tags').append(tag);a.tag=tag
+ }
+ net.people.set(u.id,a);return a
+ });
+ player=units[0];score=[0,0];feed=[];timeLeft=room.minutes*60;
+ slot=returnSlot=1;bombReady=throwTime=0;pulses=[];drops=[];
+ coins=elapsed=pitch=zoom=swapTime=reloadTime=cooldown=recoil=hurt=markTime=noticeTime=lastHUD=current=0;
+ weaponModel(0);
+ $('pause').querySelector('h2').textContent='对战菜单';
+ $('pause').querySelector('.eyebrow').textContent='LIVE MATCH';
+ $('pause').querySelector('.back').textContent='退出房间';
+ show('play');lastFrame=performance.now();
+ updateHud();drawWorld(0);tags()
+ }catch(e){console.error(e);send('leave');alertLan('当前设备无法启动 3D 场景，请检查浏览器图形加速。')}
+}
+function endView(){
+ clearInterval(reportTimer);
+ if(net){stage=net.oldStage;net=null}
+ $('pause').querySelector('h2').textContent='对战暂停';
+ $('pause').querySelector('.eyebrow').textContent='PAUSED';
+ $('pause').querySelector('.back').textContent='返回大厅';
+ $('capture').hidden=$('countdown').hidden=true;
+ show('lobby')
+}
+function pushInput(type='input'){
+ if(!net?.started)return;
+ let mask=0;
+ if(mode==='play'&&player.hp){
+ for(const [key,bit] of [['KeyW',1],['KeyS',2],['KeyA',4],['KeyD',8],['ShiftLeft',16],['ShiftRight',16]])if(held.has(key))mask|=bit;
+ if(shoot&&slot!==3)mask|=32;
+ if(aim)mask|=64
+ }
+ send(type,{mask,yaw:player.yaw%(2*Math.PI),pitch});
+ net.lastSent=performance.now()
+}
+function netKey(code,hotkey){
+ const order=[1,0,2,3].filter(s=>player.kit[s]&&(s!==3||player.kit[s].ammo));
+ const next=hotkey?Number(hotkey[1])-1:code==='KeyQ'?order[(order.indexOf(slot)+1)%order.length]:null;
+ if(next!==null){
+ if(!player.kit[next])return notify('3 号栏为空　·　Tab 购买或 E 拾取主枪');
+ if(next===3&&!player.kit[3].ammo)return notify('炸弹已用完　·　Tab 打开商店');
+ shoot=aim=false;pushInput();send('slot',{value:next})
+ }else if(code==='KeyE'){
+ const d=nearbyDrop();
+ if(d)send('pickup',{value:d.key});else notify('附近没有可拾取的主枪',.8)
+ }else if(code==='Space')send('jump');
+ else if(code==='KeyR')send('reload');
+ else pushInput()
+}
+function syncItems(m){
+ const live=new Set();
+ for(const [key,ownerId,g,x,y,z] of m.drops){
+ live.add(key);
+ if(drops.some(d=>d.key===key))continue;
+ const owner=net.people.get(ownerId);
+ drops.push({key,owner,gear:{id:g[0],ammo:g[1]},x,y,z,model:dropModel(g[0],x,y,z,owner.team)})
+ }
+ drops=drops.filter(d=>{if(live.has(d.key))return true;scene.remove(d.model);return false});
+ live.clear();
+ for(const [key,x,y,z] of m.orbs){
+ live.add(key);
+ if(!net.orbs.has(key))net.orbs.set(key,pulseOrb());
+ const orb=net.orbs.get(key);orb.position.set(x,y,z);orb.rotation.set(elapsed*6,elapsed*7,0)
+ }
+ for(const [id,obj] of net.orbs)if(!live.has(id)){scene.remove(obj);net.orbs.delete(id)}
+}
+function netEvent([kind,id,b,c]){
+ if(kind==='wave'){pulseWave(new V(...id));burst(.29);beep(145,.55,.19,'sine',32);return}
+ const a=net.people.get(id);
+ if(!a)return;
+ if(kind==='throw'){
+ if(a===player){throwTime=.34;beep(360,.23,.07,'triangle',1100)}
+ }else if(kind==='shot'){
+ const local=a===player,origin=toVec(a);
+ if(local){
+ recoil=1;origin.add(new V(.2*(1-zoom),-.16,-.68).applyEuler(new T.Euler(pitch,a.yaw,0,'YXZ')))
+ }else origin.y-=.34;
+ burst(local?.26:.09/(1+distance(a,player)*.12),b===1);
+ if(b!==1)for(const end of c)trace(origin,new V(...end),effectColors[weapons[b].effect]||colors[a.team])
+ }else if(kind==='hit'){
+ const victim=net.people.get(b);
+ if(!victim)return;
+ if(victim===player){
+ hurt=.55;incoming=Math.atan2(a.x-player.x,player.z-a.z);
+ if(!c){aim=shoot=false;beep(211,.45,.06,'triangle',55)}
+ }
+ if(a===player){
+ markTime=.18;$('marker').style.color=c?'white':'#c1fa39';beep(c?740:1080,c?.08:.26,.08);
+ if(!c)notify('击败 '+victim.name+'　+300 金币')
+ }
+ if(!c){feed.unshift({a,b:victim,t:elapsed});feed.length=Math.min(4,feed.length)}
+ }
+}
+function applyFrame(m){
+ const first=!net.started;
+ const oldCoins=coins,oldSlot=slot,oldBombs=player.kit[3].ammo,oldHp=player.hp;
+ const oldPrimary=player.kit[2]?.id;
+ timeLeft=m.left;elapsed=room.minutes*60-m.left;score=m.score;
+ for(const [uid,x,y,z,yaw,duck,hp,kills,deaths,dead,s,wid,credits,kit,reload,safe,wait,live] of m.players){
+ const a=net.people.get(uid);
+ if(!a)continue;
+ const spawn=first||(!a.hp&&hp);
+ if(spawn||mode!=='play'||distance(a,{x,z})>3)Object.assign(a,{x,y,z});
+ if(spawn||a!==player)a.yaw=yaw;
+ a.dest={x,y,z};
+ Object.assign(a,{hp:live?hp:0,duck,kills,deaths,dead,safe});
+ a.kit=kit.map(g=>g?{id:g[0],ammo:g[0]===1?Infinity:g[1]}:null);
+ if(a===player){
+ if(spawn&&!first){pitch=0;notify('重生保护',1.5)}
+ coins=credits;reloadTime=reload;bombReady=elapsed+wait;
+ if(slot!==s||current!==wid){
+ slot=s;current=wid;aim=shoot=false;swapTime=.16;recoil=0;weaponModel(wid);beep(280,.08);
+ notify(slot===3?'移动鼠标选择方向　·　左键投掷':weapons[wid].name,.86)
+ }
+ }else if(a.shown!==wid){
+ a.shown=wid;
+ const primary=a.kit[2];if(s!==2)a.kit[2]=null;
+ setBotWeapon(a);a.kit[2]=primary
+ }
+ }
+ syncItems(m);
+ for(const e of m.events)netEvent(e);
+ if(first){
+ net.started=true;$('countdown').hidden=true;
+ if(mode==='play')$('capture').hidden=!!document.pointerLockElement;
+ notify('你在'+(player.team?'红队':'蓝队')+'　·　'+formatMode(room.size),2);
+ beep(820,.2)
+ }
+ if(mode==='shop'&&(oldCoins!==coins||oldSlot!==slot||oldBombs!==player.kit[3].ammo||oldPrimary!==player.kit[2]?.id||!!oldHp!==!!player.hp))shop()
+}
+function renderNet(dt,now){
+ if(!net.started)return;
+ if(now-net.lastSent>=32)pushInput();
+ const ratio=1-Math.exp(-dt*32);
+ for(const a of units){
+ if(!a.dest)continue;
+ const dist=distance(a,a.dest);
+ a.x+=(a.dest.x-a.x)*ratio;a.z+=(a.dest.z-a.z)*ratio;a.y+=(a.dest.y-a.y)*ratio;
+ if(dist>.012)a.step+=dist*ratio*2.18;else a.step=0
+ }
+ swapTime=Math.max(0,swapTime-dt);recoil=Math.max(0,recoil-dt*(current===1?3:6.6));
+ throwTime=Math.max(0,throwTime-dt);hurt=Math.max(0,hurt-dt*1.6);markTime-=dt;noticeTime-=dt;
+ drawWorld(dt);tags();
+ if(now-lastHUD>36){lastHUD=now;updateHud()}
+}
+trigger('capture',()=>{$('capture').hidden=true;lock()});
+
 
 </script></body></html>
 
