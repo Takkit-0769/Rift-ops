@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 50" role="img" aria-label="Takkit">
+ <path fill="#c1fa39" d="M1 5H49L38 16H32L24 45H11L19 16H9ZM53 5H68L44 29L55 45H39L29 30Z"/>
+ <g fill="#fff" fill-rule="evenodd" transform="translate(84 11) skewX(-16)">
+  <path d="M0 0H31L29 8H20V28H10V8H0Z"/>
+  <path d="M24 28L36 0H50L58 28H47L46 23H36L34 28ZM39 16H45L43 7Z"/>
+  <path d="M61 0H71V11L81 0H93L79 14L92 28H79L71 18V28H61Z"/>
+  <path d="M94 0H104V11L114 0H126L112 14L125 28H112L104 18V28H94Z"/>
+  <path d="M127 0H137V28H127Z"/>
+  <path d="M140 0H172L169 8H160V28H150V8H140Z"/>
+ </g>
+</svg>

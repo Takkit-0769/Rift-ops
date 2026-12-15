@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN" data-rift-lan="no"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>裂隙行动 · RIFT OPS | 3v3 团队竞技</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='11' fill='%23060e1b'/%3E%3Cpath transform='translate(1 7)' fill='%23c1fa39' d='M1 5H58L38 29H27L40 45H24L10 25H27L35 16H9ZM47 28 61 11 53 45H42Z'/%3E%3C/svg%3E">
+<style>
+:root{--green:#c1fa39;--light:#d9e3eb;--line:#b3cbe33b;--cyan:#54e5ff;--red:#ff6270;--unit:min(1vw,1.7vh);color-scheme:dark}
+*{box-sizing:border-box;user-select:none}
+body{margin:0;background:#080e16;color:white;overflow:hidden;font:16px "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;transition:color .16s,background-color .16s,border-color .16s,filter .16s,transform .16s}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+button:active{transform:translateY(1px)}
+[hidden]{display:none!important}
+svg{width:1.25em;height:1.25em;vertical-align:middle;flex:none}
+#lobby,#hud,.cover,#view{position:fixed;inset:0}
+#lobby{background:#080e16 url("@@hero.png") center top/cover no-repeat;font-size:clamp(13px,calc(var(--unit)*1.12),20px);overflow:auto}
+#lobby:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#050b14a6,#050b1470 33%,transparent 62%),linear-gradient(#0004,transparent 19%,transparent 67%,#040910b0 90%,#040910f2)}
+.shell{position:relative;margin:auto;width:min(100%,2100px);height:100%;min-height:38em;display:flex;flex-direction:column;padding:0 4.15%}
+header,footer,.row,.option,.map,.primary,.button,.brand,.meta,.tool,.label,.title,.bar{display:flex;align-items:center}
+header,.bar{justify-content:space-between}
+header{height:12%;min-height:4.5em}
+.brand{gap:.45em;font:italic 1000 1.96em/1 'Arial Black',Arial,sans-serif;letter-spacing:-.065em;white-space:nowrap}
+.brand svg{color:var(--green);width:1.64em;height:1.37em}
+.brand span{transform:skew(-5deg) scaleX(1.04)}
+.row{gap:.7em}
+.tool,.button{gap:.64em;justify-content:center;font-weight:600;border:1px solid #c6d9ed50;background:#0a111dd9;min-height:2.78em;min-width:2.78em;padding:0 1.25em}
+.tool{font-size:.92em;padding:0 .76em;backdrop-filter:blur(8px)}
+.tool:first-child{padding:0 1.2em}
+.tool:hover,.button:hover,.option:hover{color:var(--green);background-color:#1c2832;border-color:var(--green)}
+main{flex:1;display:flex;align-items:center;padding-left:3.2%}
+.setup{width:35em;max-width:100%;padding-bottom:1.4vh}
+.eyebrow,.en{font:700 .8em/1.3 Bahnschrift,Arial,sans-serif;letter-spacing:.21em;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:.8em;color:var(--green);font-size:.93em}
+.eyebrow:before{content:"";width:2.6em;height:3px;background:currentColor;transform:skew(-24deg)}
+h1,h2,h3,p{margin:0}
+h1{font-size:5.32em;line-height:1.26;letter-spacing:.026em;font-weight:1000;-webkit-text-stroke:.037em;transform:skew(-9deg);margin:.045em 0 .17em;white-space:nowrap}
+.meta{color:#dee6ef;font-weight:600;gap:1.22em;font-size:1em;margin-bottom:2.42em}
+.meta svg{color:#bbcbda;margin-right:.5em}
+.meta span{display:flex;align-items:center}
+.meta i{width:1px;height:1em;background:#889bae80}
+.label{font-size:1.1em;font-weight:700;gap:.72em;margin-bottom:.78em;letter-spacing:.04em}
+.label:before{content:"";width:4px;height:.95em;background:var(--green);transform:skew(-12deg)}
+.label .en{color:#8799ad;font-size:.63em;margin-top:.3em}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:.72em;margin-bottom:1.85em}
+.map{isolation:isolate;position:relative;align-items:flex-end;justify-content:center;height:7.55em;font-weight:bold;border:1px solid #a5bbcf73;background:#121d29;overflow:hidden}
+.map:before,.map:after{content:"";position:absolute;inset:0;z-index:-1}
+.map:before{background-image:url("@@maps.png");background-position:center var(--y);background-size:auto 306%;transition:transform .3s;filter:saturate(.85)}
+.map:after{background:linear-gradient(transparent 30%,#050c1585 61%,#020814f5)}
+.map span{padding-bottom:.67em;letter-spacing:.05em;font-size:1.08em;text-shadow:0 1px 5px black}
+.map svg{display:none}
+.map:hover:before{transform:scale(1.07)}
+.map:hover,.map[aria-pressed=true]{border-color:var(--green)}
+.map[aria-pressed=true]{color:var(--green);outline:2px solid var(--green);outline-offset:-2px}
+.map[aria-pressed=true] svg{display:block;position:absolute;top:0;right:0;background:var(--green);color:#0d161d;width:2.28em;height:2.28em;padding:.16em .1em 1em 1em;clip-path:polygon(0 0,100% 0,100% 100%)}
+.option{background:#121e2dde;justify-content:center;gap:.67em;height:3em;border:1px solid #9bb0c34f;color:#d6dee6;font-weight:bold}
+.option svg{width:1.18em}
+.option[aria-pressed=true]{color:var(--green);border-color:var(--green);background:#293820eb;box-shadow:inset 0 0 15px #baff3410}
+.primary{position:relative;justify-content:center;gap:.65em;background:var(--green);color:#0b1116;font-weight:1000;font-size:1.46em;letter-spacing:.12em;min-height:2.86em;width:100%;clip-path:polygon(0 0,100% 0,100% calc(100% - .72em),calc(100% - .72em) 100%,0 100%);-webkit-text-stroke:.025em}
+.primary:before{position:absolute;content:"";inset:0 auto 0 0;width:19%;background:repeating-linear-gradient(-63deg,#16230326 0 5px,transparent 5px 10px);mask-image:linear-gradient(to right,#000,transparent)}
+.primary:hover{filter:brightness(1.12)}
+.primary svg{width:1.1em}
+footer{border-top:1px solid var(--line);height:9.2%;min-height:4em;font-size:.9em;gap:1.55em;color:#c1cedd;white-space:nowrap}
+@media(max-width:1200px){footer span.en{display:none}footer{flex-wrap:wrap;justify-content:center}}
+footer span{display:flex;gap:.66em;align-items:center}
+kbd{font:bold .95em/1.25 Arial,sans-serif;letter-spacing:.05em;display:inline-flex;align-items:center;justify-content:center;min-width:1.88em;height:1.82em;padding:0 .48em;border:1px solid #b9cde06e;background:#93adc912;color:#eff6fc;border-radius:3px}
+footer .en{margin-left:auto;color:#9dacbc;letter-spacing:.13em;gap:.9em}
+footer .en:before{content:"";background:var(--green);width:.58em;height:.58em;box-shadow:0 0 9px #bcff3588;border-radius:50%}
+.cover{background:#040a12bb;backdrop-filter:blur(8px);display:grid;place-items:center;overflow:auto;padding:18px;z-index:5}
+.panel{margin:auto;width:min(480px,95vw);border:1px solid #a4bace44;border-top:3px solid var(--green);background:linear-gradient(130deg,#182534,#0b121e 75%);padding:30px;box-shadow:0 20px 90px #0008}
+h2{font-size:30px;font-weight:900;letter-spacing:.03em}
+.panel .primary{font-size:18px;margin-top:22px}
+.panel p{color:#bbcad8;font-size:14px;line-height:1.75;margin:14px 0}
+.panel .button{width:100%;margin-top:12px}
+#keys{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;font-size:14px;border-block:1px solid var(--line);padding:16px 0}
+#keys div{display:flex;justify-content:space-between;align-items:center}
+#keys kbd{color:var(--green)}
+@media(min-width:660px){
+ #helpPanel .panel{width:min(680px,94vw)}
+ #keys{grid-template-columns:repeat(3,1fr);gap:12px 30px}
+}
+@media(max-height:675px) and (min-width:660px){
+ #helpPanel .panel{padding:16px 24px}
+ #helpPanel p{margin:10px 0;line-height:1.52}
+ #keys{padding:12px 0;row-gap:8px}
+ #got{margin-top:12px}
+}
+#shop .panel{width:min(880px,94vw);padding:clamp(16px,3vh,30px)}
+#goods{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:60vh;overflow:auto}
+.item{padding:clamp(10px,1.8vh,17px) 12px;display:grid;grid-template-columns:minmax(45px,78px) 1fr 81px;gap:12px;align-items:center;background:#a6cfff09;border:1px solid var(--line)}
+.item.supply{background:#ffb9450a;border-color:#ffb94566}
+.item.supply svg{color:#ffbf50}
+#goods .button{margin:0}
+#slots{display:flex;gap:.4em;font-size:.8em;margin-top:.66em;font-weight:600}
+#slots span{display:flex;align-items:center;gap:.4em;border:1px solid var(--line);background:#06101b80;padding:.35em .5em;color:#e3ebf4}
+#slots b{color:inherit;font-size:1.08em}
+#slots .selected{color:var(--green);border-color:var(--green);background:#91bd222e}
+#slots .unavailable{opacity:.56}
+#pickup{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);text-align:center;padding:.62em 1.3em;background:#071222e8;border-left:3px solid var(--green);white-space:nowrap}
+#pickup kbd{color:var(--green);margin-right:.65em}
+#pickOwner{display:block;color:#c0d0e2;font-size:.8em;margin-top:.35em}
+#music[aria-pressed=true]{color:var(--green)}
+#pause .bar{margin-top:14px}
+#pause input{accent-color:var(--green)}
+#pause .row .button{padding:0 .3em;font-size:14px}
+@media(max-width:810px){.item{grid-template-columns:1fr 80px}.item svg{display:none}}
+@media(max-width:600px){#goods{grid-template-columns:1fr}header .row{gap:.34em}.tool{padding:0 .53em}}
+.item svg{width:100%;height:auto;color:#c3d3e2}
+.item small{display:block;color:#a8b9ca;margin-top:5px}
+.item button{font-size:14px;padding:0 .45em;border-color:#b7ee4c82;color:var(--green)}
+.item button:disabled{cursor:default;color:#8a9cae;border-color:var(--line);background:transparent}
+.gold{color:#ffdc6b;font-weight:700}
+#view{width:100%;height:100%;display:block}
+#hud{pointer-events:none;font-size:clamp(13px,1.22vw,22px);text-shadow:0 2px 5px #020914;box-shadow:inset 0 0 11vw #03071755}
+#hit{position:absolute;inset:0;box-shadow:inset 0 0 14vw #ff1021;opacity:0}
+#direction{position:absolute;top:50%;left:50%;width:158px;height:158px;margin:-79px;opacity:0}
+#direction:before{content:"";position:absolute;left:50%;width:50px;height:12px;margin-left:-25px;background:#ff394c;clip-path:polygon(0 100%,50% 0,100% 100%,50% 60%)}
+#radar{position:absolute;top:3%;left:2%;width:clamp(112px,13vw,220px);border:1px solid #ffffff55;background:#030c19b8}
+.score{position:absolute;top:3%;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:#060e1bdf;font:bold 1.7em Bahnschrift,Arial}
+.score>*{padding:.32em .78em;min-width:2.65em;text-align:center}
+#blue{background:#087998;border-bottom:3px solid var(--cyan)}
+#red{background:#a53349;border-bottom:3px solid var(--red)}
+#clock{font-size:.86em;font-variant-numeric:tabular-nums}
+#matchCorner{position:absolute;top:3%;right:2%;display:flex;flex-direction:column;align-items:flex-end;gap:.62em;z-index:1}
+#personalStats{display:flex;align-items:center;gap:.9em;padding:.56em 1em;background:#060e1bdf;border-right:3px solid var(--green);font-weight:600;font-variant-numeric:tabular-nums}
+#personalStats span{display:flex;align-items:center;gap:.58em}
+#personalStats span+span{border-left:1px solid var(--line);padding-left:.9em}
+#personalStats b{font:bold 1.48em/1.15 Bahnschrift,Arial}
+#kills{color:var(--green)}
+#deaths{color:var(--red)}
+#feed{display:grid;gap:.34em;font-size:.84em;text-align:right}
+@media(max-width:510px){
+ #personalStats{flex-direction:column;gap:.3em;padding:.45em .72em}
+ #personalStats span{justify-content:space-between;width:100%}
+ #personalStats span+span{border:0;padding:0}
+}
+#feed div{margin-left:auto;padding:.4em .8em;background:#08111fcb}
+#feed b{margin:0 .6em;font-weight:400}
+#health,#loadout{position:absolute;bottom:4%;background:linear-gradient(90deg,#060e1edd,#0b1829ab);padding:.68em 1.1em}
+#health{left:2%;min-width:13em;border-left:3px solid var(--green)}
+#loadout{right:2%;text-align:right;border-right:3px solid #fff}
+#weapon{font-size:1em;font-weight:700}
+#reloadMeter{position:absolute;bottom:0;left:0;width:100%;height:3px;background:#34445b}
+#reloadMeter i{display:block;width:100%;height:100%;background:var(--green);transform-origin:left;transform:scaleX(0)}
+#health b,#ammo{font:bold 1.94em Bahnschrift,Arial}
+#loadout small{color:#ceddea}
+#hpbar{margin-top:.25em;height:.44em;background:#617080;mask-image:repeating-linear-gradient(to right,#000 0 9.2%,transparent 9.2% 10%)}
+#hpbar i{display:block;background:var(--green);height:100%}
+#reticle,#marker,#notice,#respawn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+#reticle,#marker{filter:drop-shadow(0 1px 2px #000)}
+#reticle{width:0;height:0;--gap:6px}
+#reticle i{position:absolute;width:8px;height:2px;top:-1px;left:0;background:white;transform-origin:0 50%;transform:rotate(var(--angle)) translateX(var(--gap));transition:transform .055s linear}
+#reticle:after{content:"";position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;border-radius:50%;background:#ebff6a;box-shadow:0 0 2px #001124}
+#optic{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle closest-side,transparent 66%,#04122040 82%,#051420e8 82.5%,#06101ac4 83%,#030916b8)}
+#optic svg{width:82vmin;height:82vmin;stroke:#d2faffbc;fill:none;stroke-width:1.2;filter:drop-shadow(0 1px 2px #051221)}
+#magnification{position:absolute;top:76%;background:#02111cbd;border:1px solid #a8ffee77;padding:.25em .85em;color:#82ffec;font:bold 18px Consolas,monospace}
+@media(max-height:800px){#goods .item{padding:7px 10px;font-size:14px}#goods .item small{font-size:12px;margin-top:3px}#goods .button{min-height:2.45em}}
+#marker{width:40px;height:40px;opacity:0}
+#notice{top:61%;white-space:nowrap;font-weight:bold}
+#respawn{font-weight:bold;font-size:1.6em;padding:1em 2em;background:#06111ecc}
+#respawn small{display:block;font-size:.6em;margin-top:.5em;color:var(--green)}
+.tag{position:absolute;transform:translate(-50%,-100%);font-weight:bold;font-size:.78em;white-space:nowrap}
+.tag i{display:block;width:3.3em;height:4px;background:#020714b0;border:1px solid #0006;margin:.23em auto}
+.tag i:before{content:"";display:block;height:100%;width:var(--life);background:currentColor}
+#summary{display:flex;align-items:center;justify-content:center;gap:24px;font:bold 50px Bahnschrift,Arial;margin:22px 0;background:#02091666;padding:13px}
+#summary span{font-size:16px}
+@media(max-aspect-ratio:6/5){#lobby{background-position:64% top}#lobby:before{background:#040a15aa}main{padding:0;justify-content:center}footer{justify-content:center;gap:1em;flex-wrap:wrap;height:auto;padding:1em 0}footer .en{display:none}}
+@media(max-width:620px){.brand{font-size:1.42em}.setup{width:100%}.map{height:6em}.tool:first-child{font-size:0}.tool:first-child svg{width:32px;height:32px;padding:5px}h1{font-size:4.4em}.item{grid-template-columns:1fr 84px}.item svg{display:none}.panel{padding:18px}#keys{grid-template-columns:1fr}#radar{width:82px}.score{font-size:1.1em}}
+@media(max-height:650px) and (min-width:621px){
+ header{min-height:3.8em}
+ .map{height:6.7em}
+ .meta,.choices{margin-bottom:1.35em}
+ .setup{padding-bottom:0}
+ h1{font-size:4.78em}
+ footer{gap:1.55em}
+}
+@@lan.css
+@@equipment.css
+@@range.css
+@@skills.css
+#viewScores{pointer-events:auto;display:flex;align-items:center;gap:.75em;color:#deefff;background:#08111fe6;font-size:.88em;padding:.42em .9em;border:1px solid #a2c8ea4a}
+#viewScores kbd{color:var(--green);font-size:1.2em}
+#viewScores:hover{border-color:var(--green)}
+#stance{position:absolute;bottom:calc(100% + 7px);left:0;padding:.36em .8em;background:#081421db;color:var(--green);font-size:.9em;white-space:nowrap}
+#scoreBoard{z-index:11;background:#02091780}
+#scoreBoard .panel{width:min(890px,95vw);padding:clamp(14px,3vh,28px);background:linear-gradient(135deg,#172838f7,#060e19f5)}
+#scoreBoard .eyebrow{color:var(--green);margin-bottom:6px}
+#scoreBoard h2{font-size:clamp(19px,3.6vh,32px)}
+#scoreBoard h3{display:flex;align-items:center;justify-content:space-between}
+#boardInfo{margin:6px 0 16px;color:#bbcad8;font-size:14px}
+#closeScores{margin:0;width:auto;min-height:36px;font-size:14px}
+.statRow{display:grid;grid-template-columns:minmax(0,1fr) 3em 3em;align-items:center;text-align:center;gap:6px;min-height:clamp(36px,6.6vh,54px);padding:6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.statRow>span:first-child{display:flex;align-items:center;text-align:left;gap:5px;min-width:0}
+.statRow strong{overflow-wrap:anywhere}
+.statRow small{padding:2px 4px;border:1px solid var(--line);font-size:11px;white-space:nowrap;color:#c2d0e1}
+.statRow.mine,.mine small{color:var(--green);background:#c1fa3912}
+.statHead{font-size:13px;color:#aec3d7;min-height:32px;grid-template-columns:minmax(0,1fr) 48px 48px}
+@media(max-width:760px){#boardRows{grid-template-columns:1fr}.statRow{font-size:14px;min-height:34px}}
+#graphics{z-index:12}
+#graphics .bar{gap:14px;margin:20px 0;font-weight:600}
+#graphics select{width:50%;border:1px solid #a5c4db59;color:white;background:#09131e;padding:10px;font:inherit}
+#graphics input{width:20px;height:20px;accent-color:var(--green)}
+#graphics .eyebrow{color:var(--green)}
+#metrics{position:absolute;left:2%;top:calc(3% + clamp(112px,13vw,220px) + 6px);background:#040c18cf;padding:5px 9px;color:var(--green);font:700 14px/1.3 Consolas,monospace}
+#reconnecting{position:fixed;left:50%;top:14%;transform:translateX(-50%);background:#081321ed;color:#ffda73;z-index:14;padding:12px 18px;pointer-events:none}
+@media(max-width:620px){#metrics{top:calc(3% + 88px)}}
+@@intro.css
+</style></head><body>
+<button id="studioIntro" aria-label="Takkit | RIFT OPS，点击跳过片头">
+ <span class="studioPair">@@takkit.svg<i aria-hidden="true"></i>@@rift.html</span>
+</button>
+<canvas id="view" hidden></canvas>
+<div id="lobby" inert><div class="shell">
+<header>
+<div class="lobbyBrand">@@rift.html<div class="signature">@@takkit.svg</div></div>
+<div class="row"><button class="tool" id="help" aria-label="操作说明"><i data-icon="keyboard"></i>操作说明</button><button class="tool" id="displayBtn">画面设置</button><button class="tool" id="music" title="背景音乐"></button><button class="tool" id="sound" title="音效开关"></button><button class="tool" id="full" title="切换全屏"><i data-icon="full"></i></button></div>
+</header>
+<main><section class="setup">
+<div class="eyebrow">TEAM DEATHMATCH</div>
+<h1>团队竞技</h1>
+<div class="meta"><span><i data-icon="team"></i>3 V 3</span><i></i><span><i data-icon="time"></i>03:00</span><i></i><span><i data-icon="cup"></i>击败数多者获胜</span></div>
+<div class="label">选择地图 <span class="en">MAP SELECT</span></div>
+<div class="choices" id="maps"></div>
+<div class="label">对战难度 <span class="en">DIFFICULTY</span></div>
+<div class="choices" id="levels"></div>
+<div class="modes"><button class="primary" id="start">单机对战 <i data-icon="next"></i></button><button id="online" class="primary"><i data-icon="team"></i> 联机对战</button><button class="primary" id="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 0v6m0 12v6M0 12h6m12 0h6"/></svg>靶场练习</button></div>
+</section></main>
+<footer><span><kbd>WASD</kbd>移动</span><span><kbd>SPACE</kbd>跳跃</span><span><kbd>SHIFT</kbd>蹲下</span><span><kbd>1–4</kbd>切换武器</span><span><kbd>R</kbd>换弹</span><span><kbd>F</kbd>丢枪</span><span><kbd>E</kbd>拾取</span><span><kbd>TAB</kbd>商店</span><span><i data-icon="mouse"></i>射击 / 投掷</span><span class="en">SYSTEM ONLINE</span></footer>
+</div></div>
+<div id="rangeSelect" class="cover" hidden><section class="panel" role="dialog" aria-labelledby="rangeTitle">
+<div class="bar"><div><div class="eyebrow">RIFT OPS　/　TRAINING</div><h2 id="rangeTitle">选择练习模式</h2></div><button id="cancelRange" aria-label="关闭模式选择">×</button></div>
+<p id="rangeIntro">个人练习不限时，按 Tab 免费试用所有装备。</p>
+<div id="rangeOptions">
+<button data-range="fixed"><svg viewBox="0 0 160 104"><circle cx="80" cy="52" r="38"/><circle cx="80" cy="52" r="27"/><circle cx="80" cy="52" r="13"/><path d="M80 5v23m0 48v23M33 52h23m48 0h23"/></svg><strong>固定靶</strong><span>三个距离不同的固定靶，保留各靶的命中记录。</span><b>进入练习　›</b></button>
+<button data-range="moving"><svg viewBox="0 0 160 104"><path d="M19 67h41M7 52h51M30 37h30M58 12h42l-9-8m9 8-9 8M103 92H61l9-8m-9 8 9 8"/><circle cx="102" cy="52" r="30"/><circle cx="102" cy="52" r="19"/><circle cx="102" cy="52" r="7"/></svg><strong>移动靶</strong><span>三个靶以不同速度往返移动，落点跟随靶面。</span><b>进入练习　›</b></button>
+<button data-range="skills"><svg viewBox="0 0 160 104"><path d="M58 25a35 35 0 0 0-3 52M105 27a35 35 0 0 1-2 52M93 4 55 58h23l-9 42 38-56H84Z"/></svg><strong>特殊技能测试</strong><span>近距离靶组，自动装备电弧。按 V 切换虹吸和散射。</span><b>进入测试　›</b></button>
+</div></section></div>
+<div id="hud" hidden>
+<canvas id="skillLayer" hidden></canvas>
+<div id="testHint" hidden></div>
+<div id="flashStatus" hidden>视野干扰</div>
+<div id="optic" hidden><svg viewBox="-400 -400 800 800" aria-hidden="true">
+<circle r="395" stroke-width="3"/><circle r="378" stroke-width="9" stroke-dasharray="2 47.48"/><circle r="356" stroke-opacity=".3"/>
+<path d="M-394 0H-132M394 0H132M0-394V-132M0 394V132" stroke-width="3"/>
+<path d="M-132 0H-54M132 0H54M0-132V-54M0 132V54M-96-7v14M96-7v14M-7 96h14M-7-96h14"/>
+<path d="M-38-62h-24v24M38-62h24v24M-38 62h-24v-24M38 62h24v-24" stroke="#66ffea" stroke-width="2"/>
+</svg><b id="magnification"></b></div><div id="hit"></div><div id="direction"></div>
+<canvas id="radar" width="340" height="340"></canvas><div id="metrics" hidden></div>
+<div id="rangeGuide"><strong id="rangeName">固定靶</strong><span>不限时</span><div><kbd>M</kbd> 切换模式</div><div><kbd>Tab</kbd> 免费装备</div><div><kbd>WASD</kbd> 自由移动</div><div><kbd>G</kbd> 回到起点</div><div><kbd>T</kbd> 重置记录</div></div>
+<div id="rangeStats"><span>射击 <b id="practiceShots"></b></span><span>命中 <b id="practiceHits"></b></span><span>命中率 <b id="practiceRate"></b></span><span>击破 <b id="practiceClears"></b></span></div>
+<div class="score"><span id="blue"></span><span id="clock"></span><span id="red"></span></div>
+<div id="matchCorner">
+<div id="lastCard"><div class="bar"><b id="lastBoard"></b><small id="lastImpact"></small></div><canvas id="impactMap" width="256" height="256"></canvas></div>
+<div id="personalStats" role="group" aria-label="本局个人战绩"><span>击杀 <b id="kills">0</b></span><span>死亡 <b id="deaths">0</b></span></div>
+<button id="viewScores" aria-controls="scoreBoard" aria-expanded="false">查看战绩 <kbd>~</kbd></button>
+<div id="feed"></div>
+</div><div id="tags"></div>
+<div id="health"><div id="stance" hidden>趴下中　左 Ctrl 起身</div><div class="bar"><b id="hp"></b><span class="gold" id="money"></span></div><div id="hpbar"><i></i><em id="restored"></em></div><div id="shield"><span id="armor"></span><i><em id="armorBar"></em></i></div></div>
+<div id="loadout"><div id="reloadMeter" hidden><i></i></div><div class="bar" style="gap:2em"><span id="weapon"></span><b id="ammo"></b></div><small id="gearHint"></small><div id="slots"><span><b>1</b>刀</span><span><b>2</b><strong id="pistolSlot">手枪</strong></span><span><b>3</b><strong id="primarySlot">空</strong></span><span><b>4</b>炸弹 ×<strong id="bombCount"></strong></span></div></div>
+<div id="pickup" hidden><kbd>E</kbd><strong id="pickName"></strong><small id="pickOwner"></small></div>
+<div id="reticle"><i style="--angle:0deg"></i><i style="--angle:90deg"></i><i style="--angle:180deg"></i><i style="--angle:270deg"></i></div>
+<svg id="marker" viewBox="-20 -20 40 40"><path stroke="currentColor" stroke-width="3" d="M-14-14l7 7m14 14l7 7M-14 14l7-7M7-7l7-7"/></svg>
+<div id="notice"></div><div id="respawn" hidden></div></div>
+<div class="cover" id="helpPanel" hidden><section class="panel"><h2>操作说明</h2>
+<p>单机模式与电脑进行 3v3，限时 3 分钟。联机模式支持 3v3 和 5v5，房主可以选择电脑难度补满空位。每次击败敌人得 1 分，个人获得 300 金币，时间结束时总分高的队伍获胜。</p>
+<p>靶场按 M 切换固定靶、移动靶和特殊技能测试。测试中按 V 换技能。Tab 免费选装备。G 回到起点，T 重置所有靶子和记录，按 ~ 查看三个靶面的弹着记录。每个靶子有 100 点生命，击破后自动恢复。</p>
+<div id="keys"></div><p>右键开关瞄准镜。跑动时准星扩大，停下或蹲下时收拢。小地图青色为跳台，金色为高台。用空格逐级跳上去。按 4 选择投掷物，再按 4 切换种类，左键投出。三种共可携带 3 枚。</p><p>R 手动换弹，F 丢下当前手枪或主枪。购买新主枪会丢下旧主枪。小地图绿菱形代表掉落装备，靠近按 E 可拾取或交换自己、队友或对手的装备。无人拾取时，装备会在 15 秒后消失。</p><p>Tab 打开商店，悬停可查看属性，点击价格购买。护甲先于生命消耗。被击败时清空护甲、掉落主枪和剩余投掷物，3 秒后仅携带小刀和手枪重生。联机时打开商店或菜单不会暂停对战。</p>
+<button class="primary" id="got">知道了</button></section></div>
+<div id="shop" class="cover" hidden><section class="panel"><div class="bar"><h2>装备商店</h2><span id="wallet" class="gold"></span></div><div id="departments"><button>枪支</button><button>投掷物</button><button>防具</button></div>
+<p id="shopInfo"></p><div id="inventory"><div id="goods"></div><aside id="preview"></aside></div><button class="primary" id="closeShop">返回对战　[ TAB ]</button></section></div>
+<div class="cover" id="pause" hidden><section class="panel"><div class="eyebrow">PAUSED</div><h2>对战暂停</h2><p id="where"></p><label class="bar">鼠标灵敏度<input id="sens" type="range" min="3" max="25" value="10"></label><label class="bar">音乐音量<input id="volume" type="range" min="0" max="100" value="45"></label><div class="row"><button class="button" id="pauseScores">查看战绩 [ ~ ]</button><button class="button" id="pauseDisplay">画面设置</button></div><button class="button" id="switchRange" hidden>切换练习模式　[ M ]</button><button class="primary" id="resume">继续对战</button><div class="row"><button class="button" id="pauseMusic"></button><button class="button" id="pauseSound"></button></div><button class="button back">返回大厅</button></section></div>
+<div class="cover" id="result" hidden><section class="panel"><div class="eyebrow">MATCH REPORT</div><h2 id="outcome"></h2><div id="summary"></div><p id="details"></p><button id="again" class="primary">再来一局</button><button class="button back">返回大厅</button></section></div>
+<div class="cover" id="error" hidden><section class="panel"><h2>无法启动 3D 画面</h2><p>请在电脑上使用支持 WebGL 的 Chrome 或 Edge，并开启浏览器的图形加速。</p><button class="button back">返回大厅</button></section></div>
+<div id="lan" class="cover" hidden><section id="lanCard" class="panel"></section></div>
+<div id="lanAlert" role="status" hidden></div>
+<div id="scoreBoard" class="cover" hidden><section class="panel" role="dialog" aria-labelledby="boardTitle">
+<div class="bar"><div><div class="eyebrow">RIFT OPS　/　SCOREBOARD</div><h2 id="boardTitle">本局战绩</h2></div>
+<button id="closeScores" class="button">关闭　[ ~ ]</button></div>
+<div id="boardInfo"></div><div id="boardRows" class="netCols"></div>
+</section></div>
+<div id="reconnecting" role="status" hidden></div>
+<div class="cover" id="graphics" hidden><section class="panel" role="dialog" aria-labelledby="graphicsTitle">
+<div class="eyebrow">RIFT OPS　/　DISPLAY</div><h2 id="graphicsTitle">画面设置</h2>
+<label class="bar">帧率上限<select id="fpsLimit"><option value="0">跟随屏幕刷新率</option><option>30</option><option>45</option><option>60</option><option>90</option><option>120</option><option>144</option><option>165</option><option>240</option></select></label>
+<label class="bar">渲染精度<select id="resolution"><option value="0">自动调节</option><option value="1">清晰 · 100%</option><option value=".85">均衡 · 85%</option><option value=".7">流畅 · 70%</option><option value=".55">低配 · 55%</option></select></label>
+<label class="bar">显示帧率和联机延迟<input id="showStats" type="checkbox" checked></label>
+<p>帧率单位为 FPS，实际表现受屏幕刷新率和电脑性能影响。自动模式会在帧率偏低时降低渲染精度，文字保持清晰。</p>
+<p>设置保存在本机浏览器，只影响自己的画面。</p>
+<button class="primary" id="graphicsDone">保存设置</button></section></div>
+<div id="briefing" class="cover" hidden><section class="panel">
+<div class="map" id="briefMap"><div><div class="eyebrow">RIFT OPS　 /　对战准备</div>
+<h2 id="briefTitle"></h2><strong id="briefTeam"></strong></div></div>
+<div id="briefKeys">
+<div><kbd>WASD</kbd> 移动　<kbd>空格</kbd> 跳跃</div>
+<div><kbd>Shift</kbd> 蹲下　<kbd>左 Ctrl</kbd> 趴下</div>
+<div><kbd>左键</kbd> 攻击 / 投掷　<kbd>右键</kbd> 开镜</div>
+<div><kbd>1 – 4</kbd> 选装备　再按 <kbd>4</kbd> 切换投掷物</div>
+<div><kbd>R</kbd> 换弹　<kbd>F</kbd> 丢弃　<kbd>E</kbd> 拾取</div>
+<div><kbd>Q</kbd> 切换装备　<kbd>~</kbd> 查看战绩</div></div>
+<div id="briefBuy"><kbd>Tab</kbd> 打开商店　每次击败对手获得 300 金币。悬停查看属性，点击价格购买。</div>
+<div class="bar"><span id="loadTimer"></span><b id="loadPercent"></b></div><div id="loadTrack"><i id="progressFill"></i></div>
+</section></div>
+<button id="capture" hidden>点击进入对战</button>
+<script>@@three.min.js</script>
+<script>
+'use strict';
+const rules=@@rules.json;
+@@intro.js
+@@ui.js
+@@music.js
+@@reload.js
+@@world.js
+@@graphics.js
+@@game.js
+@@effects.js
+@@range.js
+@@practice.js
+@@skills.js
+@@energy.js
+@@shop.js
+@@scoreboard.js
+@@lan.js
+</script></body></html>
+
