@@ -314,6 +314,98 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
  #shop{padding:8px}
 }
 
+.modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:.52em}
+.modes .primary{font-size:1.16em;gap:.38em;letter-spacing:.035em;min-height:3.25em;white-space:nowrap}
+#practice{color:#95efff;background:#102739ed;border:1px solid #68dbf6;clip-path:none}
+#practice:hover{background:#164052}
+#lastCard,#rangeStats,#rangeGuide,.inRange #personalStats,.inRange .score,.inRange #radar{display:none}
+.inRange #lastCard,.inRange #rangeGuide,.inRange #rangeStats{background:#06101ee8;border:1px solid #8cb3c350;font-size:.87em}
+.inRange #rangeGuide{display:block;position:absolute;top:3%;left:2%;padding:1em 1.15em;border-left:3px solid var(--green);line-height:1.5}
+#rangeGuide strong{font-size:1.18em}
+#rangeGuide span{color:var(--green);margin-left:1em;font-size:.9em}
+#rangeGuide div{margin-top:.58em;color:#dbe9f6}
+#rangeGuide kbd{display:inline-block;width:4em;text-align:center;font:bold 1em Consolas,monospace;border:1px solid #668395;background:#1b3249;color:white;border-radius:3px;padding:.15em}
+.inRange #metrics{position:static;padding:.55em 0 0;border-top:1px solid #91adc044;font-size:1em;background:none;color:var(--green)}
+.inRange #rangeStats{display:flex;position:absolute;top:3%;left:50%;transform:translateX(-50%);align-items:center;white-space:nowrap;padding:.75em 0;color:#b5ccdf;border-top:2px solid var(--green)}
+#rangeStats span{display:flex;align-items:center;gap:.65em;padding:0 1em}
+#rangeStats span+span{border-left:1px solid var(--line)}
+#rangeStats b{font:bold 1.5em Bahnschrift,Arial;color:white}
+#rangeStats #practiceRate{color:var(--green)}
+.inRange #lastCard{display:block;width:clamp(126px,12.5vw,210px);padding:.7em}
+#lastCard canvas{display:block;width:100%;margin-top:.4em}
+#lastImpact{color:#c4d4df}
+.inRange .tag{background:#071320e8;padding:.35em .65em;text-align:center;font-variant-numeric:tabular-nums}
+.inRange .tag i{width:100%;margin:.3em 0 0;height:5px;background:#465268}
+.inRange #boardRows{grid-template-columns:repeat(3,minmax(0,1fr));gap:1em}
+.rangeCard{padding:1em;background:#101e31;border:1px solid #3b5167;border-top:3px solid var(--accent)}
+.rangeCard h3{margin:0;color:var(--accent)}
+.rangeCard small,.rangeCard div{color:#d0e0ee;font-size:14px}
+.rangeCard canvas{width:100%;max-width:47vh;display:block;margin:1em auto}
+.rangeCard div{text-align:center}
+@media(max-width:820px),(max-height:560px){
+ .inRange #rangeStats span{padding:0 .5em;gap:.4em;flex-direction:column}
+ .inRange #rangeGuide{font-size:11px}
+ .inRange #lastCard{width:110px}
+ .inRange #lastCard small{display:none}
+}
+@media(max-width:550px){
+ .modes .primary{font-size:1.04em}
+ .modes .primary svg{display:none}
+ .inRange #rangeGuide{display:none}
+ .inRange #rangeStats{transform:none;left:2%}
+ .inRange #boardRows{grid-template-columns:1fr}
+}
+#rangeSelect{z-index:13;background:linear-gradient(120deg,#030a17d9,#081321b8)}
+#rangeSelect .panel{width:min(884px,94vw);padding:clamp(15px,3vw,34px)}
+#cancelRange{background:#0b192b;border:1px solid #8cacc855;color:#deeeff;width:40px;height:40px;font-size:26px}
+#rangeOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#rangeOptions button{--tint:#66e4ff;display:flex;flex-direction:column;border:1px solid #759bb966;border-top:3px solid var(--tint);background:linear-gradient(155deg,#1b3049,#081421);padding:1.25em;text-align:left;transition:transform .18s,border-color .18s}
+#rangeOptions button:nth-child(2){--tint:#c1fa39}
+#rangeOptions button:nth-child(3){--tint:#ffbe68}
+#rangeOptions button:hover,#rangeOptions button:focus-visible,#rangeOptions button.current{border-color:var(--tint);transform:translateY(-3px)}
+#rangeOptions svg{stroke:var(--tint);stroke-width:3;fill:none;stroke-linejoin:round;width:100%;height:clamp(65px,17vh,146px);margin-bottom:1.1em;filter:drop-shadow(0 0 10px #45d9ed45);background:radial-gradient(ellipse,#418bd02b,transparent 72%)}
+#rangeOptions strong{font-size:1.33em}
+#rangeOptions span{font-size:14px;line-height:1.68;color:#baccde;margin:.6em 0 1.3em}
+#rangeOptions b{font-size:.96em;color:var(--tint);margin-top:auto}
+#skillLayer{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+#skillToast,#testHint{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+#skillToast{top:68%;display:flex;align-items:center;gap:.72em;background:linear-gradient(120deg,#061424fa,#0b1f33ec);padding:.54em 1.25em .54em .8em;border-left:4px solid var(--fx);border-bottom:1px solid var(--fx);box-shadow:0 6px 20px #02091270}
+#skillToast i{font:900 2.1em/1 Arial;color:var(--fx);text-shadow:0 0 10px var(--fx)}
+#skillToast strong{font-size:1.1em;color:var(--fx);display:block;letter-spacing:.06em}
+#skillToast span{display:block;font-size:.87em;font-weight:600;color:#fff;margin-top:.1em}
+#testHint{top:calc(3% + 4.5em);background:#071627ed;padding:.54em 1em;font-size:.87em;color:#e6f4ff}
+#testHint kbd{color:var(--green)}
+#testHint span{color:#9deafa}
+#preview .displayItem{height:clamp(40px,8vh,83px);margin:0}
+#preview .displayItem svg{max-height:clamp(37px,7vh,75px)}
+#preview .skillInfo>div{display:flex;flex-wrap:wrap;gap:.5em;margin-top:.45em}
+#preview .skillInfo span{font-size:12px;color:#c5d9eb;background:#091623;border:1px solid #95b9d841;padding:.28em .65em}
+#preview .skillInfo b{color:#87edff;margin-left:.25em}
+#preview .skillInfo span+span b{color:var(--green)}
+#preview .skillInfo p{font-size:13px;line-height:1.55;margin:.55em 0}
+#preview .skillInfo strong{color:white}
+#preview .stat{min-height:clamp(23px,3.9vh,35px)}
+@media(max-height:680px){
+ #preview .skillInfo p{margin:.28em 0}
+ #preview .displayItem{height:35px}
+ #preview .displayItem svg{max-height:35px}
+ #preview h3{font-size:18px}
+}
+@media(max-width:750px){
+ #rangeOptions{grid-template-columns:1fr}
+ #rangeOptions button{position:relative;padding:.8em 1em .8em 6em}
+ #rangeOptions svg{position:absolute;left:.4em;width:5em;top:15%;height:70%}
+ #rangeOptions span{margin:.2em 0}
+ #rangeOptions b{display:none}
+ #testHint{font-size:11px;top:calc(3% + 7em);white-space:normal;text-align:center}
+}
+#hpbar{position:relative}
+#restored{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#20f396,#bcffdc);transform-origin:left;opacity:0}
+#health.recovering{border-left-color:#60ffbf;box-shadow:inset 0 -1.4em 2.4em #04f09424,0 0 1.5em #04ff9826}
+#health.recovering #hp{color:#a2ffd6;text-shadow:0 0 .55em #19ed98ab}
+#health{transition:box-shadow .23s,border-color .24s}
+#hp{transition:color .22s,text-shadow .22s}
+
 #viewScores{pointer-events:auto;display:flex;align-items:center;gap:.75em;color:#deefff;background:#08111fe6;font-size:.88em;padding:.42em .9em;border:1px solid #a2c8ea4a}
 #viewScores kbd{color:var(--green);font-size:1.2em}
 #viewScores:hover{border-color:var(--green)}
@@ -340,11 +432,75 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 #metrics{position:absolute;left:2%;top:calc(3% + clamp(112px,13vw,220px) + 6px);background:#040c18cf;padding:5px 9px;color:var(--green);font:700 14px/1.3 Consolas,monospace}
 #reconnecting{position:fixed;left:50%;top:14%;transform:translateX(-50%);background:#081321ed;color:#ffda73;z-index:14;padding:12px 18px;pointer-events:none}
 @media(max-width:620px){#metrics{top:calc(3% + 88px)}}
+/* The signature is out of flow so it never moves the lobby controls. */
+.lobbyBrand{position:relative}
+.signature{position:absolute;top:50%;left:calc(100% + 1.25em);transform:translateY(-50%);border-left:1px solid #9fb5cc61;padding-left:1.15em;pointer-events:none}
+.signature svg{display:block;width:6.3em;height:auto;opacity:.57;filter:grayscale(1)}
+@media(max-width:740px){
+ .signature{left:calc(100% + .95em);border:0;padding:0}
+ .signature svg{width:5em}
+}
+@media(max-width:480px){
+ .signature{left:0;top:100%;transform:none}
+ .signature svg{width:4.9em}
+}
+
+#studioIntro{
+ position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;isolation:isolate;
+ font-size:min(4.35vw,9vh,116px);
+ background:radial-gradient(ellipse at 50% 48%,#182638 0%,#0b1420 46%,#050911 82%);
+ animation:studioFade 2.55s ease-in-out both
+}
+#studioIntro:active{transform:none}
+#studioIntro:focus-visible{outline-offset:-5px}
+#studioIntro:before,#studioIntro:after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(119deg,transparent 4%,#7fabc008 16%,#96c1df0e 16.05%,transparent 16.18% 18%,#86bcd306 18.1%,transparent 33%),
+ linear-gradient(119deg,transparent 69%,#88b5d407 69.05%,transparent 78%,#87abcf09 78.04%,transparent 78.15%);
+}
+#studioIntro:after{
+ background:repeating-linear-gradient(119deg,#a4c0da12 0 2px,transparent 2px 8px);
+ mask-image:linear-gradient(119deg,transparent 10%,#000 15.9%,transparent 16% 78%,#000 78.1%,transparent 85%)
+}
+.studioPair{position:relative;display:flex;align-items:center;gap:1.04em;filter:drop-shadow(0 .08em .17em #0007)}
+.studioPair>svg{width:6.85em;height:auto;animation:studioReveal .55s .09s both}
+.studioPair .brand{font-size:1em;animation:studioReveal .55s .23s both}
+.studioPair i{width:max(1px,.024em);height:1.46em;background:linear-gradient(#7a9bb35c,#f1f7ffad,#7a9bb35c);animation:studioSplit .52s ease-out both}
+@keyframes studioSplit{from{transform:scaleY(0)}}
+@keyframes studioReveal{from{opacity:0;transform:translateX(-.22em);clip-path:inset(0 100% 0 -10%)}to{opacity:1;transform:none;clip-path:inset(0 -10% 0 -10%)}}
+@keyframes studioFade{0%,83%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ #studioIntro{animation-duration:1.45s;animation-timing-function:step-end}
+ .studioPair>svg,.studioPair .brand,.studioPair i{animation:none}
+}
 </style></head><body>
+<button id="studioIntro" aria-label="Takkit | RIFT OPS，点击跳过片头">
+ <span class="studioPair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 50" role="img" aria-label="Takkit">
+ <path fill="#c1fa39" d="M1 5H49L38 16H32L24 45H11L19 16H9ZM53 5H68L44 29L55 45H39L29 30Z"/>
+ <g fill="#fff" fill-rule="evenodd" transform="translate(84 11) skewX(-16)">
+  <path d="M0 0H31L29 8H20V28H10V8H0Z"/>
+  <path d="M24 28L36 0H50L58 28H47L46 23H36L34 28ZM39 16H45L43 7Z"/>
+  <path d="M61 0H71V11L81 0H93L79 14L92 28H79L71 18V28H61Z"/>
+  <path d="M94 0H104V11L114 0H126L112 14L125 28H112L104 18V28H94Z"/>
+  <path d="M127 0H137V28H127Z"/>
+  <path d="M140 0H172L169 8H160V28H150V8H140Z"/>
+ </g>
+</svg><i aria-hidden="true"></i><span class="brand" aria-label="裂隙行动 RIFT OPS"><svg viewBox="0 0 62 50" fill="currentColor"><path d="M1 5H58L38 29H27L40 45H24L10 25H27L35 16H9Z"/><path d="M47 28 61 11 53 45H42Z"/></svg><span>RIFT OPS</span></span></span>
+</button>
 <canvas id="view" hidden></canvas>
-<div id="lobby"><div class="shell">
+<div id="lobby" inert><div class="shell">
 <header>
-<div class="brand" aria-label="裂隙行动 RIFT OPS"><svg viewBox="0 0 62 50" fill="currentColor"><path d="M1 5H58L38 29H27L40 45H24L10 25H27L35 16H9Z"/><path d="M47 28 61 11 53 45H42Z"/></svg><span>RIFT OPS</span></div>
+<div class="lobbyBrand"><span class="brand" aria-label="裂隙行动 RIFT OPS"><svg viewBox="0 0 62 50" fill="currentColor"><path d="M1 5H58L38 29H27L40 45H24L10 25H27L35 16H9Z"/><path d="M47 28 61 11 53 45H42Z"/></svg><span>RIFT OPS</span></span><div class="signature"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 50" role="img" aria-label="Takkit">
+ <path fill="#c1fa39" d="M1 5H49L38 16H32L24 45H11L19 16H9ZM53 5H68L44 29L55 45H39L29 30Z"/>
+ <g fill="#fff" fill-rule="evenodd" transform="translate(84 11) skewX(-16)">
+  <path d="M0 0H31L29 8H20V28H10V8H0Z"/>
+  <path d="M24 28L36 0H50L58 28H47L46 23H36L34 28ZM39 16H45L43 7Z"/>
+  <path d="M61 0H71V11L81 0H93L79 14L92 28H79L71 18V28H61Z"/>
+  <path d="M94 0H104V11L114 0H126L112 14L125 28H112L104 18V28H94Z"/>
+  <path d="M127 0H137V28H127Z"/>
+  <path d="M140 0H172L169 8H160V28H150V8H140Z"/>
+ </g>
+</svg></div></div>
 <div class="row"><button class="tool" id="help" aria-label="操作说明"><i data-icon="keyboard"></i>操作说明</button><button class="tool" id="displayBtn">画面设置</button><button class="tool" id="music" title="背景音乐"></button><button class="tool" id="sound" title="音效开关"></button><button class="tool" id="full" title="切换全屏"><i data-icon="full"></i></button></div>
 </header>
 <main><section class="setup">
@@ -355,11 +511,22 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 <div class="choices" id="maps"></div>
 <div class="label">对战难度 <span class="en">DIFFICULTY</span></div>
 <div class="choices" id="levels"></div>
-<div class="modes"><button class="primary" id="start">单机对战 <i data-icon="next"></i></button><button id="online" class="primary"><i data-icon="team"></i> 联机对战</button></div>
+<div class="modes"><button class="primary" id="start">单机对战 <i data-icon="next"></i></button><button id="online" class="primary"><i data-icon="team"></i> 联机对战</button><button class="primary" id="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 0v6m0 12v6M0 12h6m12 0h6"/></svg>靶场练习</button></div>
 </section></main>
 <footer><span><kbd>WASD</kbd>移动</span><span><kbd>SPACE</kbd>跳跃</span><span><kbd>SHIFT</kbd>蹲下</span><span><kbd>1–4</kbd>切换武器</span><span><kbd>R</kbd>换弹</span><span><kbd>F</kbd>丢枪</span><span><kbd>E</kbd>拾取</span><span><kbd>TAB</kbd>商店</span><span><i data-icon="mouse"></i>射击 / 投掷</span><span class="en">SYSTEM ONLINE</span></footer>
 </div></div>
+<div id="rangeSelect" class="cover" hidden><section class="panel" role="dialog" aria-labelledby="rangeTitle">
+<div class="bar"><div><div class="eyebrow">RIFT OPS　/　TRAINING</div><h2 id="rangeTitle">选择练习模式</h2></div><button id="cancelRange" aria-label="关闭模式选择">×</button></div>
+<p id="rangeIntro">个人练习不限时，按 Tab 免费试用所有装备。</p>
+<div id="rangeOptions">
+<button data-range="fixed"><svg viewBox="0 0 160 104"><circle cx="80" cy="52" r="38"/><circle cx="80" cy="52" r="27"/><circle cx="80" cy="52" r="13"/><path d="M80 5v23m0 48v23M33 52h23m48 0h23"/></svg><strong>固定靶</strong><span>三个距离不同的固定靶，保留各靶的命中记录。</span><b>进入练习　›</b></button>
+<button data-range="moving"><svg viewBox="0 0 160 104"><path d="M19 67h41M7 52h51M30 37h30M58 12h42l-9-8m9 8-9 8M103 92H61l9-8m-9 8 9 8"/><circle cx="102" cy="52" r="30"/><circle cx="102" cy="52" r="19"/><circle cx="102" cy="52" r="7"/></svg><strong>移动靶</strong><span>三个靶以不同速度往返移动，落点跟随靶面。</span><b>进入练习　›</b></button>
+<button data-range="skills"><svg viewBox="0 0 160 104"><path d="M58 25a35 35 0 0 0-3 52M105 27a35 35 0 0 1-2 52M93 4 55 58h23l-9 42 38-56H84Z"/></svg><strong>特殊技能测试</strong><span>近距离靶组，自动装备电弧。按 V 切换虹吸和散射。</span><b>进入测试　›</b></button>
+</div></section></div>
 <div id="hud" hidden>
+<canvas id="skillLayer" hidden></canvas>
+<div id="skillToast" hidden><i></i><div><strong></strong><span></span></div></div>
+<div id="testHint" hidden></div>
 <div id="flashStatus" hidden>视野干扰</div>
 <div id="optic" hidden><svg viewBox="-400 -400 800 800" aria-hidden="true">
 <circle r="395" stroke-width="3"/><circle r="378" stroke-width="9" stroke-dasharray="2 47.48"/><circle r="356" stroke-opacity=".3"/>
@@ -368,13 +535,16 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 <path d="M-38-62h-24v24M38-62h24v24M-38 62h-24v-24M38 62h24v-24" stroke="#66ffea" stroke-width="2"/>
 </svg><b id="magnification"></b></div><div id="hit"></div><div id="direction"></div>
 <canvas id="radar" width="340" height="340"></canvas><div id="metrics" hidden></div>
+<div id="rangeGuide"><strong id="rangeName">固定靶</strong><span>不限时</span><div><kbd>M</kbd> 切换模式</div><div><kbd>Tab</kbd> 免费装备</div><div><kbd>WASD</kbd> 自由移动</div><div><kbd>G</kbd> 回到起点</div><div><kbd>T</kbd> 重置记录</div></div>
+<div id="rangeStats"><span>射击 <b id="practiceShots"></b></span><span>命中 <b id="practiceHits"></b></span><span>命中率 <b id="practiceRate"></b></span><span>击破 <b id="practiceClears"></b></span></div>
 <div class="score"><span id="blue"></span><span id="clock"></span><span id="red"></span></div>
 <div id="matchCorner">
+<div id="lastCard"><div class="bar"><b id="lastBoard"></b><small id="lastImpact"></small></div><canvas id="impactMap" width="256" height="256"></canvas></div>
 <div id="personalStats" role="group" aria-label="本局个人战绩"><span>击杀 <b id="kills">0</b></span><span>死亡 <b id="deaths">0</b></span></div>
 <button id="viewScores" aria-controls="scoreBoard" aria-expanded="false">查看战绩 <kbd>·</kbd></button>
 <div id="feed"></div>
 </div><div id="tags"></div>
-<div id="health"><div id="stance" hidden>趴下中　左 Ctrl 起身</div><div class="bar"><b id="hp"></b><span class="gold" id="money"></span></div><div id="hpbar"><i></i></div><div id="shield"><span id="armor"></span><i><em id="armorBar"></em></i></div></div>
+<div id="health"><div id="stance" hidden>趴下中　左 Ctrl 起身</div><div class="bar"><b id="hp"></b><span class="gold" id="money"></span></div><div id="hpbar"><i></i><em id="restored"></em></div><div id="shield"><span id="armor"></span><i><em id="armorBar"></em></i></div></div>
 <div id="loadout"><div id="reloadMeter" hidden><i></i></div><div class="bar" style="gap:2em"><span id="weapon"></span><b id="ammo"></b></div><small id="gearHint"></small><div id="slots"><span><b>1</b>刀</span><span><b>2</b><strong id="pistolSlot">手枪</strong></span><span><b>3</b><strong id="primarySlot">空</strong></span><span><b>4</b>炸弹 ×<strong id="bombCount"></strong></span></div></div>
 <div id="pickup" hidden><kbd>E</kbd><strong id="pickName"></strong><small id="pickOwner"></small></div>
 <div id="reticle"><i style="--angle:0deg"></i><i style="--angle:90deg"></i><i style="--angle:180deg"></i><i style="--angle:270deg"></i></div>
@@ -382,11 +552,12 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 <div id="notice"></div><div id="respawn" hidden></div></div>
 <div class="cover" id="helpPanel" hidden><section class="panel"><h2>操作说明</h2>
 <p>单机模式与电脑进行 3v3，限时 3 分钟。联机模式支持 3v3 和 5v5，房主可以选择电脑难度补满空位。每次击败敌人得 1 分，个人获得 300 金币，时间结束时总分高的队伍获胜。</p>
+<p>靶场按 M 切换固定靶、移动靶和特殊技能测试。测试中按 V 换技能。Tab 免费选装备。G 回到起点，T 重置所有靶子和记录，按 · 查看三个靶面的弹着记录。每个靶子有 100 点生命，击破后自动恢复。</p>
 <div id="keys"></div><p>右键开关瞄准镜。跑动时准星扩大，停下或蹲下时收拢。小地图青色为跳台，金色为高台。用空格逐级跳上去。按 4 选择投掷物，再按 4 切换种类，左键投出。三种共可携带 3 枚。</p><p>R 手动换弹，F 丢下当前手枪或主枪。购买新主枪会丢下旧主枪。小地图绿菱形代表掉落装备，靠近按 E 可拾取或交换自己、队友或对手的装备。无人拾取时，装备会在 15 秒后消失。</p><p>Tab 打开商店，悬停可查看属性，点击价格购买。护甲先于生命消耗。被击败时清空护甲、掉落主枪和剩余投掷物，3 秒后仅携带小刀和手枪重生。联机时打开商店或菜单不会暂停对战。</p>
 <button class="primary" id="got">知道了</button></section></div>
 <div id="shop" class="cover" hidden><section class="panel"><div class="bar"><h2>装备商店</h2><span id="wallet" class="gold"></span></div><div id="departments"><button>枪支</button><button>投掷物</button><button>防具</button></div>
 <p id="shopInfo"></p><div id="inventory"><div id="goods"></div><aside id="preview"></aside></div><button class="primary" id="closeShop">返回对战　[ TAB ]</button></section></div>
-<div class="cover" id="pause" hidden><section class="panel"><div class="eyebrow">PAUSED</div><h2>对战暂停</h2><p id="where"></p><label class="bar">鼠标灵敏度<input id="sens" type="range" min="3" max="25" value="10"></label><label class="bar">音乐音量<input id="volume" type="range" min="0" max="100" value="45"></label><div class="row"><button class="button" id="pauseScores">查看战绩 [ · ]</button><button class="button" id="pauseDisplay">画面设置</button></div><button class="primary" id="resume">继续对战</button><div class="row"><button class="button" id="pauseMusic"></button><button class="button" id="pauseSound"></button></div><button class="button back">返回大厅</button></section></div>
+<div class="cover" id="pause" hidden><section class="panel"><div class="eyebrow">PAUSED</div><h2>对战暂停</h2><p id="where"></p><label class="bar">鼠标灵敏度<input id="sens" type="range" min="3" max="25" value="10"></label><label class="bar">音乐音量<input id="volume" type="range" min="0" max="100" value="45"></label><div class="row"><button class="button" id="pauseScores">查看战绩 [ · ]</button><button class="button" id="pauseDisplay">画面设置</button></div><button class="button" id="switchRange" hidden>切换练习模式　[ M ]</button><button class="primary" id="resume">继续对战</button><div class="row"><button class="button" id="pauseMusic"></button><button class="button" id="pauseSound"></button></div><button class="button back">返回大厅</button></section></div>
 <div class="cover" id="result" hidden><section class="panel"><div class="eyebrow">MATCH REPORT</div><h2 id="outcome"></h2><div id="summary"></div><p id="details"></p><button id="again" class="primary">再来一局</button><button class="button back">返回大厅</button></section></div>
 <div class="cover" id="error" hidden><section class="panel"><h2>无法启动 3D 画面</h2><p>请在电脑上使用支持 WebGL 的 Chrome 或 Edge，并开启浏览器的图形加速。</p><button class="button back">返回大厅</button></section></div>
 <div id="lan" class="cover" hidden><section id="lanCard" class="panel"></section></div>
@@ -689,6 +860,7 @@ const rules={
       "cost": 450,
       "desc": "七束散射 · 8 发",
       "effect": "spread",
+      "beams": 7,
       "magnification": 1.2,
       "trait": "每次发出 7 束能量，伤害按命中束数累加。"
     },
@@ -701,6 +873,8 @@ const rules={
       "cost": 750,
       "desc": "连锁电击 · 20 发",
       "effect": "arc",
+      "arcRange": 7,
+      "arcDamage": 22,
       "magnification": 1.6,
       "trait": "命中后电弧可跳到附近另一名对手，额外造成 22 点伤害。"
     },
@@ -713,6 +887,7 @@ const rules={
       "cost": 900,
       "desc": "命中回血 · 18 发",
       "effect": "heal",
+      "healAmount": 6,
       "magnification": 1.5,
       "trait": "命中后恢复 6 点生命，上限 100 点。"
     },
@@ -1205,6 +1380,25 @@ const rules={
   ]
 }
 ;
+// A page load plays the ident once. Returning from a match only shows the lobby.
+(()=>{
+ const intro=document.getElementById('studioIntro'),lobby=document.getElementById('lobby');
+ function finish(){
+ clearTimeout(fallback);
+ window.removeEventListener('keydown',skip);
+ intro.remove();
+ lobby.inert=false
+ }
+ function skip(e){
+ if(['Escape','Enter','Space'].includes(e.code)){
+ e.preventDefault();finish()
+ }
+ }
+ const fallback=setTimeout(finish,3000);
+ window.addEventListener('keydown',skip);
+ intro.addEventListener('click',finish);
+ intro.addEventListener('animationend',e=>{if(e.animationName==='studioFade')finish()})
+})();
 const $=id=>document.getElementById(id);
 const icons={
  keyboard:'<rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.1M9 9h.1M13 9h.1M17 9h.1M5 12h.1M9 12h.1M13 12h.1M17 12h.1M8 15h8"/>',
@@ -1611,7 +1805,7 @@ function background(p){
  }
 }
 function setupWorld(){
- clearFires();
+ clearSkillFx();clearFires();
  if(!renderer){
  renderer=new T.WebGLRenderer({canvas:$('view'),antialias:true,powerPreference:'high-performance'});
  renderer.autoClear=false;
@@ -1637,6 +1831,7 @@ function setupWorld(){
  let sun=new T.DirectionalLight(stage===2&&root===scene?0xff8ee6:0xfff0d6,2.12);sun.position.set(-7,10,-5);root.add(sun)
  }
  boxes=[];
+ if(practice)return buildRange();
  for(let s of [1,-1])for(let [x,z,w,d,h] of layouts[stage])boxes.push({x:x*s,z:z*s,w,d,h});
  for(const s of [1,-1])for(const [x,z,w,d,h] of rules.terraces[stage])boxes.push({x:x*s,z:z*s,w,d,h,terrace:true});
  boxes.forEach((b,i)=>cover(b,i,p));background(p);
@@ -1866,7 +2061,11 @@ function pulseWave(pos,kind=BOMB){
 }
 function trace(a,b,color){
  let obj=new T.Mesh(cube,material(color,true));
- obj.scale.set(.014,.014,a.distanceTo(b));obj.position.copy(a).lerp(b,.5);obj.lookAt(b);scene.add(obj);fx.push({obj,t:.073})
+ obj.scale.set(.014,.014,a.distanceTo(b));obj.position.copy(a).lerp(b,.5);obj.lookAt(b);scene.add(obj);
+ if(practice){
+ obj.material=new T.MeshBasicMaterial({color,transparent:true,depthWrite:false});
+ fx.push({obj,t:.48,trail:true})
+ }else fx.push({obj,t:.073})
 }
 function updateSight(){
  const mag=weapons[current].magnification||0;
@@ -1905,6 +2104,7 @@ function drawWorld(dt){
  }
  for(let i=fx.length-1;i>=0;i--){
  let f=fx[i];f.t-=dt;
+ if(f.trail)f.obj.material.opacity=clamp(f.t*2.5,0,1);
  if(f.wave){
  f.obj.scale.setScalar(5.5*(1-(f.t/.38)**2));
  for(const m of f.obj.children){
@@ -1913,11 +2113,13 @@ function drawWorld(dt){
  }
  }
  if(f.t<0){
+ if(f.trail)f.obj.material.dispose();
  if(f.wave)for(let m of f.obj.children)if(m.geometry!==cube){m.geometry.dispose();m.material.dispose()}
  scene.remove(f.obj);fx.splice(i,1)
  }
  }
  for(let a of units.slice(1)){
+ if(a.board){updateTarget(a);continue}
  const {g,body,legs,head,shadow,carried}=a.mesh;g.visible=a.hp>0;if(!g.visible)continue;
  g.position.set(a.x,a.y,a.z);g.rotation.y=a.yaw;
  const flat=a.flat,tilt=flat*Math.PI/2;
@@ -1962,6 +2164,7 @@ function drawWorld(dt){
  flash.visible=recoil>.67&&!melee;flash.rotation.z=rand(0,6.28);
  renderer.clear();renderer.render(scene,cam);
  if(player.hp>0&&!scoped){renderer.clearDepth();renderer.render(arms,eye)}
+ paintSkills(dt)
 }
 
 // Render pacing is local. Network and simulation clocks use elapsed time.
@@ -2059,16 +2262,18 @@ function cyclePouch(g){
 const item=id=>({id,ammo:weapons[id].cap});
 const newKit=()=>[item(1),item(0),null,pouch([BOMB])];
 let bombReady,pulses,drops,returnSlot,throwTime;
+let practice=null;
 let player,units=[],current,slot,coins,timeLeft,score,feed,elapsed,pitch,zoom,swapTime,reloadTime,cooldown,recoil,hurt,markTime,noticeTime;
 let held=new Set(),shoot=false,aim=false,lastFrame=0,lastHUD=0,locked=false,incoming=0;
 const colors=['#56e6ff','#ff6671'];
-const unit=(x,z,team,name,id)=>({id,x,z,y:0,vy:0,team,name,hp:100,yaw:team?Math.PI:0,step:0,cd:0,dead:0,kills:0,deaths:0,safe:0,duck:0,path:[],plan:0,target:null,think:.5,side:id%2?1:-1,strafe:0,mesh:id?soldier(team):null,
+const unit=(x,z,team,name,id,avatar=!!id)=>({id,x,z,y:0,vy:0,team,name,hp:100,yaw:team?Math.PI:0,step:0,cd:0,dead:0,kills:0,deaths:0,safe:0,duck:0,path:[],plan:0,target:null,think:.5,side:id%2?1:-1,strafe:0,mesh:avatar?soldier(team):null,
  armor:0,blur:0,kit:newKit(),credits:0,loot:null,lootCheck:0,motion:0,prone:false,flat:0});
 const eyeY=a=>a.y+1.68-.73*a.duck-.51*a.flat;
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 const toVec=a=>new V(a.x,eyeY(a),a.z);
 const overlaps=(x,z,b,r)=>Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r;
 function open(x,z,y=0,r=.34){
+ if(practice)return Math.abs(x)<X-r&&z>13+r&&z<Z-r;
  return Math.abs(x)<X-r&&Math.abs(z)<Z-r&&!boxes.some(b=>y<b.h-.002&&overlaps(x,z,b,r))
 }
 function move(a,x,z,dt){
@@ -2103,6 +2308,10 @@ function damage(a,b,n){
  if(a===player){
  markTime=.18;$('marker').style.color=b.hp?'white':'#c1fa39';beep(b.hp?740:1080,b.hp?.08:.26,.08)
  }
+ if(b.board){
+ if(!b.hp){b.dead=1.6;b.deaths++;a.kills++;b.blur=0}
+ return
+ }
  if(b.hp)return;
  b.dead=3;b.prone=false;b.deaths++;a.kills++;score[a.team]++;
  feed.unshift({a,b,t:elapsed});feed.length=Math.min(feed.length,4);
@@ -2118,6 +2327,7 @@ function damage(a,b,n){
  }else setBotWeapon(b)
 }
 function respawn(a){
+ if(a.board){a.hp=a.board.maxHp;a.dead=0;return}
  let positions=[0,-5,5,-11,11,-15,15].map(x=>({x,z:(a.team?-1:1)*SPAWN}));
  function safety(p){return Math.min(...units.filter(u=>u.hp&&u.team!==a.team).map(u=>distance(p,u)),50)+rand(0,4)-(units.some(u=>u.hp&&distance(p,u)<2)?50:0)}
  let spawn=positions.map(p=>({...p,val:safety(p)})).sort((a,b)=>b.val-a.val)[0];
@@ -2246,7 +2456,7 @@ function cast(origin,direction,reach,size){
  let limit=Math.min(reach,wall(origin,direction)),hit=null;
  for(let a of units){
  if(a.team===player.team||a.hp<=0)continue;
- let dist=rayBox(origin,direction,a.x,a.y,a.z,size,2-.73*a.duck-.59*a.flat,size);
+ let dist=a.board?boardDistance(a,origin,direction):rayBox(origin,direction,a.x,a.y,a.z,size,2-.73*a.duck-.59*a.flat,size);
  if(dist<limit){limit=dist;hit=a}
  }
  return {hit,end:origin.clone().addScaledVector(direction,limit),limit}
@@ -2267,22 +2477,37 @@ function fire(){
  const theta=Math.random()*Math.PI*2,offset=blade?0:Math.sqrt(Math.random())*dispersion();
  const yaw=player.yaw+offset*Math.cos(theta),vertical=pitch+offset*Math.sin(theta);
  let start=new V(.2*(1-zoom),-.16,-.68).applyEuler(new T.Euler(pitch,player.yaw,0,'YXZ')).add(origin);
- const spread=w.effect==='spread',color=effectColors[w.effect]||'#ffe391';
- for(let i=0;i<(spread?7:1);i++){
+ const color=effectColors[w.effect]||'#ffe391';
+ for(let i=0;i<(w.beams||1);i++){
  const angle=i*Math.PI/3,r=i?(aim?.054:.084):0;
  const dir=new V(0,0,-1).applyEuler(new T.Euler(vertical+r*Math.sin(angle),yaw+r*Math.cos(angle),0,'YXZ'));
  const {hit,end}=cast(origin,dir,blade?2.48:2*Math.hypot(X,Z)+1,blade?1.36:.83);
- if(!blade)trace(start,end,color);
+ if(!blade){
+ trace(start,end,color);
+ if(!i&&w.effect)showShotEffect(w,end);
+ if(practice&&hit)recordImpact(hit,end)
+ }
  if(hit)hits.set(hit,(hits.get(hit)||0)+w.damage)
+ }
+ if(practice&&!blade){
+ practice.shots++;if(hits.size)practice.hits++;
+ practice.lastHit=hits.size>0
  }
  for(let [hit,amount] of hits){
  if(hit.safe>0)continue;
  damage(player,hit,amount);
- if(w.effect==='heal')player.hp=Math.min(100,player.hp+6);
+ if(w.effect==='heal'){
+ const gain=Math.min(100-player.hp,w.healAmount);
+ player.hp+=gain;showAbility('heal',player,hit,player,gain)
+ }
  if(w.effect==='arc'){
- const other=units.filter(u=>u.team&&u!==hit&&u.hp&&distance(u,hit)<7&&visible(hit,u))
- .sort((a,b)=>distance(a,hit)-distance(b,hit))[0];
- if(other){trace(toVec(hit),toVec(other),color);damage(player,other,22);beep(950,.12,.035,'triangle',160)}
+ const origin=toVec(hit);
+ const other=units.filter(u=>u.team&&u!==hit&&u.hp&&!u.safe&&origin.distanceTo(toVec(u))<w.arcRange&&visible(hit,u))
+ .sort((a,b)=>origin.distanceTo(toVec(a))-origin.distanceTo(toVec(b)))[0];
+ if(other){
+ damage(player,other,w.arcDamage);
+ showAbility('arc',player,hit,other,w.arcDamage)
+ }
  }
  }
  if(!gear.ammo)reload()
@@ -2349,7 +2574,7 @@ function stepPulses(dt){
  if(range<pulseSpec.radius&&wall(pos,ray.normalize())>=range)damage(player,u,range<pulseSpec.innerRadius?pulseSpec.damage:pulseSpec.outerDamage)
  }
  const count=player.kills-before;
- if(count)notify('脉冲炸弹　击败 × '+count+'　+'+count*300+' 金币')
+ if(count&&!practice)notify('脉冲炸弹　击败 × '+count+'　+'+count*300+' 金币')
  }
 }
 // Shortest paths over a precomputed walkable grid. Each bot reconsiders its route periodically.
@@ -2417,7 +2642,10 @@ function bot(a,dt){
  if(hit){
  const power=w.effect==='spread'?(d<7?2.5:1.2):clamp(w.damage/36,.87,2.4);
  damage(a,b,Math.round([13,15,17][skill]*power));
- if(w.effect==='heal')a.hp=Math.min(100,a.hp+6)
+ if(w.effect==='heal'){
+ const gain=Math.min(100-a.hp,w.healAmount);
+ a.hp+=gain;showAbility('heal',a,b,a,gain)
+ }
  }
  }
  }
@@ -2436,14 +2664,16 @@ function bot(a,dt){
  move(a,dx*step,dz*step,dt)
 }
 function tick(dt){
- timeLeft=Math.max(0,timeLeft-dt);elapsed+=dt;
+ if(!practice)timeLeft=Math.max(0,timeLeft-dt);
+ elapsed+=dt;
  for(let i=drops.length-1;i>=0;i--)if(elapsed+1e-8>=drops[i].expires)removeDrop(i);
  for(let a of units){
  a.safe=Math.max(0,a.safe-dt);a.blur=Math.max(0,a.blur-dt-1e-12);
  if(a.hp<=0){a.dead-=dt;if(a.dead<=0)respawn(a)}
  }
+ if(practice?.variant==='moving')moveTargets(dt);
  stepPulses(dt);stepFires();
- for(let a of units.slice(1))if(a.hp>0&&!a.blur)bot(a,dt);
+ if(!practice)for(let a of units.slice(1))if(a.hp>0&&!a.blur)bot(a,dt);
  swapTime=Math.max(0,swapTime-dt);cooldown=Math.max(0,cooldown-dt);recoil=Math.max(0,recoil-dt*(current===1?3:6.6));
  hurt=Math.max(0,hurt-dt*1.6);markTime-=dt;noticeTime-=dt;
  if(player.hp<=0)return;
@@ -2490,7 +2720,7 @@ function updateHud(){
  $('stance').hidden=!player.prone||!player.hp;
  $('armor').textContent='护甲 '+player.armor;
  $('armorBar').style.width=player.armor/rules.armors.at(-1).points*100+'%';
- $('hp').textContent='+ '+player.hp;$('money').textContent='◈ '+coins;$('hpbar').firstChild.style.width=player.hp+'%';
+ $('hp').textContent='+ '+player.hp;$('money').textContent=practice?'免费商店':'◈ '+coins;updateHealthBar();
  $('hpbar').firstChild.style.background=player.hp>30?'var(--green)':'var(--red)';
  $('weapon').textContent=weapons[current].name;
  $('bombCount').textContent=player.kit[3].ammo;
@@ -2522,9 +2752,10 @@ function updateHud(){
  let who=a=>'<span style="color:'+colors[a.team]+'">'+esc(a.name)+'</span>';
  let html=feed.map(f=>'<div>'+who(f.a)+'<b>击败</b>'+who(f.b)+'</div>').join('');
  if($('feed').dataset.last!==html){$('feed').innerHTML=html;$('feed').dataset.last=html}
- radar()
+ if(practice){rangeHud();updateTestHint()}else radar()
 }
 function tags(){
+ if(practice)return rangeTags()
  for(let a of units.slice(1)){
  let tag=a.tag,v=new V(a.x,a.y+2.21-.73*a.duck-.59*a.flat,a.z).project(cam);
  tag.hidden=!a.hp||!player.hp||v.z>=1||v.z<=-1||Math.abs(v.x)>1||Math.abs(v.y)>1||!visible(player,a);
@@ -2536,17 +2767,20 @@ function frame(now){
  requestAnimationFrame(frame);if(mode!=='play'||!renderDue(now))return;
  let delta=Math.max(0,(now-lastFrame)*.001),dt=Math.min(.5,delta);lastFrame=now;
  if(net){renderNet(dt,now);return}
- if(delta>dt){timeLeft=Math.max(0,timeLeft-delta+dt);elapsed+=delta-dt}
+ if(delta>dt){if(!practice)timeLeft=Math.max(0,timeLeft-delta+dt);elapsed+=delta-dt}
  if(!dt)return;
  let n=Math.ceil(dt*90);
  for(let i=0;i<n;i++)tick(dt/n);
  drawWorld(dt);tags();if(now-lastHUD>36){lastHUD=now;updateHud()}
- if(!timeLeft)finish()
+ if(!practice&&!timeLeft)finish()
 }
 requestAnimationFrame(frame);
 function resetInput(){held.clear();shoot=aim=false}
 function show(state){
  closeBoard();
+ if(practice&&(state==='lobby'||state==='error')){
+ practice=null;configurePractice(false)
+ }
  mode=state;resetInput();
  if(state==='play')resetFrames();
  if(state!=='pause')$('graphics').hidden=true;
@@ -2567,21 +2801,31 @@ function resume(){
 }
 function pause(){
  if(mode!=='play')return;
- $('where').textContent=mapNames[stage]+'　/　'+(net?'联机对战仍在进行':levels[level])+'　/　剩余 '+clockText(timeLeft);
+ $('where').textContent=practice?'靶场练习　/　不限时　/　'+practiceSummary():mapNames[stage]+'　/　'+(net?'联机对战仍在进行':levels[level])+'　/　剩余 '+clockText(timeLeft);
  show('pause')
 }
-function start(){
+function start(training=false,variant='fixed'){
  try{
- setupWorld();paths();
+ if(training){practice=newPractice(variant);configurePractice(true)}
+ setupWorld();
+ if(practice)units=rangeRoster();
+ else{
+ paths();
  units=[unit(0,SPAWN,0,'你',0),unit(-3.4,SPAWN-1,0,'流星',1),unit(3.4,SPAWN-1,0,'夜鹰',2),unit(0,-SPAWN,1,'赤焰',3),unit(-7,1-SPAWN,1,'猎影',4),unit(7,1-SPAWN,1,'蝰蛇',5)];
+ }
  player=units[0];$('tags').replaceChildren();
  for(let a of units.slice(1)){
  let tag=document.createElement('div');tag.className='tag';tag.style.color=colors[a.team];tag.innerHTML=a.name+'<i></i>';$('tags').append(tag);a.tag=tag
  }
- score=[0,0];feed=[];timeLeft=180;
+ score=[0,0];feed=[];timeLeft=practice?0:180;
  slot=returnSlot=1;bombReady=throwTime=0;pulses=[];drops=[];
  coins=elapsed=pitch=zoom=swapTime=reloadTime=cooldown=recoil=hurt=markTime=noticeTime=lastHUD=current=0;
- weaponModel(0);beep(420,.21);notify('蓝队　·　击败红队成员得分',2.3);
+ weaponModel(0);beep(420,.21);
+ if(practice){
+ if(practice.variant==='skills')testSkill(0);
+ drawWorld(0);tags();resume();return
+ }
+ notify('蓝队　·　击败红队成员得分',2.3);
  drawWorld(0);tags();startBriefing()
  }catch(e){console.error(e.stack);show('error')}
 }
@@ -2604,7 +2848,9 @@ const shapes=[
  'M1 11h19l5-3h31l7 4h20v4H62l-6 4H34l-6 9h-8l2-9H10L1 24ZM27 1h25v5H27Z',
  'M1 10h49l4-3h13v5h17v4H69v4H33l-7 9h-8l2-9H9L1 23ZM20 2h27v6H20Zm18 20h15v7H38Z'
 ];
-$('start').onclick=$('again').onclick=start;$('resume').onclick=$('closeShop').onclick=resume;
+$('start').onclick=$('again').onclick=()=>start();
+$('practice').onclick=$('switchRange').onclick=openRangeSelect;
+$('resume').onclick=$('closeShop').onclick=resume;
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>net?send('leave'):show('lobby'));
 document.addEventListener('pointerlockchange',()=>{
  let was=locked;locked=!!document.pointerLockElement;
@@ -2616,6 +2862,10 @@ window.addEventListener('blur',()=>{resetInput();if(!net||net.started)pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('contextmenu',e=>{if(mode==='play')e.preventDefault()});
 window.addEventListener('keydown',e=>{
+ if(!$('rangeSelect').hidden){
+ if(e.code==='Escape'||e.code==='KeyM')closeRangeSelect();
+ return
+ }
  if(mode==='lobby'){
  if(e.code==='Escape')$('helpPanel').hidden=true;
  return
@@ -2636,7 +2886,9 @@ window.addEventListener('keydown',e=>{
  if(e.code==='Escape'&&!e.repeat){
  if(mode==='shop')resume();else if(mode==='play')pause();return
  }
- if(mode!=='play')return;
+ if(practice&&!e.repeat&&e.code==='KeyM'&&['pause','play'].includes(mode))return openRangeSelect();
+ if(practice&&mode==='play'&&e.code==='KeyT'&&!e.repeat)return resetPractice();
+ if(mode!=='play'||(practice&&!$('scoreBoard').hidden))return;
  if(e.code==='ControlLeft'){
  e.preventDefault();
  if(!e.repeat&&player.hp){
@@ -2650,6 +2902,8 @@ window.addEventListener('keydown',e=>{
  held.add(e.code);
  if(e.repeat||!player.hp)return;
  if(e.code==='Space'&&player.prone)return notify('轻按左 Ctrl 起身后再跳跃',.9);
+ if(practice?.variant==='skills'&&e.code==='KeyV')return testSkill((practice.test+1)%testItems.length);
+ if(practice&&e.code==='KeyG')return returnToPad();
  if(e.code==='KeyF')return dropCurrent();
  if(e.code==='KeyR')return net?send('reload'):reload();
  if(e.code==='KeyE'){
@@ -2666,12 +2920,12 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>held.delete(e.code));
 window.addEventListener('mousemove',e=>{
- if(mode!=='play'||!player.hp)return;
+ if(mode!=='play'||!player.hp||(practice&&!$('scoreBoard').hidden))return;
  const factor=.000218*Number($('sens').value)*(1-zoom*(1-1/(weapons[current].magnification||1.96)));
  player.yaw-=e.movementX*factor;pitch=clamp(pitch-e.movementY*factor,-1.4,1.4)
 });
 $('view').addEventListener('mousedown',e=>{
- if(mode!=='play'||(net&&!net.started))return;
+ if(mode!=='play'||(net&&!net.started)||(practice&&!$('scoreBoard').hidden))return;
  lock();
  if(e.button===0&&player.hp){
  if(net){shoot=slot!==3;pushInput('click');return}
@@ -2785,6 +3039,647 @@ function startBriefing(){
  requestAnimationFrame(advance)
 }
 
+// This personal practice session never joins a room or changes the match economy.
+const padZ=21,faceSize=2.26,faceY=1.68;
+function newPractice(variant='fixed'){
+ return {variant,motionTime:0,test:0,shots:0,hits:0,focus:1,lastHit:null,revision:0}
+}
+function buildRange(){
+ scene.background=new T.Color('#101d32');
+ scene.fog=new T.Fog('#122137',25,92);
+ const navy='#152538',edge='#304861',ice='#80e9ff',lime='#c1fa39';
+ const floorMap=painting(2048,2048,c=>{
+ c.fillStyle='#253849';c.fillRect(0,0,2048,2048);
+ c.fillStyle='#314658';c.fillRect(0,1468,2048,580);
+ for(let i=0;i<2048;i+=64){
+ c.fillStyle='#162739';c.fillRect(i,0,2,2048);c.fillRect(0,i,2048,2);
+ c.fillStyle='#536475';c.fillRect(i+2,0,1,2048);c.fillRect(0,i+2,2048,1)
+ }
+ for(let i=0;i<2048;i+=128)for(let j=0;j<2048;j+=128){
+ c.fillStyle='#7891a4';c.fillRect(i-4,j,10,2);c.fillRect(i,j-4,2,10)
+ }
+ c.fillStyle='#0a192b';c.fillRect(0,1456,2048,34);
+ for(let i=0;i<2048;i+=30){
+ c.fillStyle=i%120?'#9dc5d4':lime;c.beginPath();c.moveTo(i,1461);c.lineTo(i+14,1461);c.lineTo(i+25,1485);c.lineTo(i+11,1485);c.fill()
+ }
+ for(let i=-2;i<=2;i++){
+ const x=1024+240*i;
+ c.fillStyle='#5c8a9b';c.fillRect(x-1,0,3,1456);
+ for(let z=64;z<1456;z+=32)c.fillRect(x-9,z,20,2)
+ }
+ c.strokeStyle=lime;c.lineWidth=3;
+ c.beginPath();c.arc(1024,1024+padZ/60*2048,50,0,Math.PI*2);c.stroke()
+ });
+ const floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshLambertMaterial({map:floorMap}));
+ floor.rotation.x=-Math.PI/2;scene.add(floor);
+ // A single batch for the ribs, light strips and lane markings.
+ part(0,13,0,51,.5,61,navy);
+ for(const side of [-1,1]){
+ part(side*25.3,6,0,.6,14,61,navy);
+ part(0,6,side*30.3,51,14,.6,navy);
+ for(let i=-4;i<=4;i++){
+ const x=i*5.5;
+ part(x,5.5,side*29.91,5.3,11,.15,i%2?'#23364d':'#1e3047');
+ part(x,1.4,side*29.73,5.24,2.8,.27,edge);
+ part(x,2.86,side*29.7,5.16,.08,.1,ice,0,true);
+ part(x,10.4,side*29.72,5.18,.11,.13,ice,0,true)
+ }
+ for(let z=-27;z<=27;z+=6){
+ part(side*24.8,5,z,.36,10,5.8,edge);
+ part(side*24.4,5,z-3,.7,11,.6,navy);
+ part(side*24.02,6,z-3,.08,7,.1,ice,0,true);
+ part(side*22.7,10.9,z-3,5.8,.8,.75,edge,side*Math.PI/4);
+ part(side*24.55,2,z,.22,.12,5.4,ice,0,true)
+ }
+ for(const x of [4,14,21]){
+ part(side*x,12.5,0,1.4,.6,60,edge);
+ for(let z=-27;z<30;z+=6)part(side*x,12.15,z,.64,.12,5.25,ice,0,true)
+ }
+ for(let i=0;i<10;i++)part(side*23,.45,27-6*i,1,.9,5.6,navy);
+ for(let i=0;i<5;i++)part(side*(8.8+i*.64),9,-29.65,.34,2,.12,lime,-.4,true)
+ }
+ for(let i=-4;i<=4;i++){
+ const x=i*5.5;
+ part(x,4.7,-29.7,5.2,3.4,.12,'#101c30');
+ for(let j=0;j<7;j++)part(x,3.2+j*.48,-29.6,5.1,.16,.1,'#2d435e');
+ for(let s of [-1,1])part(x+s*2.58,4.7,-29.55,.055,3.32,.05,ice,0,true)
+ }
+ for(let i=-4;i<=4;i++)part(0,12.76,i*6,50,.55,.8,'#111f31');
+ sign('RIFT   /   RANGE',0,9,-29.64,0,14,2.1,'#e1fcff');
+ sign('RIFT   /   OPS',0,6.5,29.64,Math.PI,13,2.4,ice);
+ combine(staticParts,false);combine(lights,true)
+}
+function rangeRoster(){
+ const all=[unit(0,padZ,0,'你',0)];
+ for(const [x,z,name,color] of [[-5.6,12,'A','#50e6ff'],[0,3.5,'B','#c1fa39'],[11,-5,'C','#ff9860']]){
+ const a=unit(x,z,1,name,all.length,false);
+ const g=group(scene,x,0,z);
+ block(g,0,.09,0,2.6,.18,1.1,'#091622');
+ block(g,0,.14,.56,2.18,.045,.025,color,true);
+ block(g,0,.48,-.19,.28,.85,.26,'#63778a');
+ block(g,0,faceY,-.1,faceSize+.16,faceSize+.16,.18,'#0c1627');
+ for(const s of [-1,1]){
+ block(g,s*(faceSize/2+.045),faceY,0,.048,faceSize+.12,.024,color,true);
+ block(g,0,faceY+s*(faceSize/2+.045),0,faceSize+.14,.048,.024,color,true)
+ }
+ batchBody(g);
+ const texture=painting(512,512,()=>{});
+ const face=new T.Mesh(plane,new T.MeshBasicMaterial({map:texture,fog:false}));
+ face.scale.set(faceSize,faceSize,1);face.position.y=faceY;g.add(face);
+ a.board={g,texture,face,color,homeX:x,homeZ:z,maxHp:a.hp,marks:[],impacts:0,dirty:true};
+ if(practice.variant==='skills'){
+ a.x=[-4.9,0,5.6][a.id-1];a.z=[11.9,11.5,9.2][a.id-1];
+ g.position.set(a.x,0,a.z)
+ }
+ all.push(a)
+ }
+ return all
+}
+const motionProfiles=[[2.1,1.08],[3.75,.78],[5.3,.64]];
+function moveTargets(dt){
+ practice.motionTime+=dt;
+ for(const a of units.slice(1)){
+ const b=a.board,[width,speed]=motionProfiles[a.id-1];
+ a.x=b.homeX+width*Math.sin(practice.motionTime*speed)*(a.id===2?-1:1);
+ b.g.position.x=a.x
+ }
+}
+function boardDistance(a,origin,dir){
+ if(dir.z>=-1e-8)return Infinity;
+ const t=(a.z-origin.z)/dir.z;
+ if(t<0)return Infinity;
+ return Math.abs(origin.x+t*dir.x-a.x)<=faceSize/2&&Math.abs(origin.y+t*dir.y-faceY)<=faceSize/2?t:Infinity
+}
+function drawFace(ctx,b){
+ const size=ctx.canvas.width;
+ ctx.save();ctx.scale(size/512,size/512);
+ ctx.fillStyle='#112238';ctx.fillRect(0,0,512,512);
+ for(let i=1;i<16;i++){
+ ctx.fillStyle='#263b50';ctx.fillRect(i*32,0,1,512);ctx.fillRect(0,i*32,512,1)
+ }
+ function disc(x,y,r,color){
+ ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+ }
+ for(const [r,c] of [[226,b.color],[217,'#e2eef5'],[186,'#142335'],[176,'#dde8f0'],[145,'#142335'],[117,'#41596a'],[111,'#142335'],[78,b.color],[63,'#172738'],[32,b.color]])disc(256,256,r,c);
+ for(const x of [18,454])for(const y of [18,454]){
+ ctx.fillStyle=b.color;ctx.fillRect(x,y===18?18:488,40,6);ctx.fillRect(x===18?18:488,y,6,40)
+ }
+ for(const [i,m] of b.marks.entries()){
+ const x=m.x*512,y=m.y*512,latest=i===b.marks.length-1;
+ disc(x,y,latest?15:11,'#030811');disc(x,y,latest?10:7,latest?'#ff426b':'#fff4aa');
+ if(latest)disc(x,y,4,'white')
+ }
+ ctx.restore()
+}
+function updateTarget(a){
+ const b=a.board;
+ if(b.dirty){
+ drawFace(b.texture.image.getContext('2d'),b);
+ b.texture.needsUpdate=true;b.dirty=false
+ }
+ b.face.material.color.set(!a.hp?'#35465b':a.blur?'#7bb5d4':'#ffffff')
+}
+function recordImpact(a,end){
+ const b=a.board;
+ b.marks.push({x:.5+(end.x-a.x)/faceSize,y:.5-(end.y-faceY)/faceSize});
+ if(b.marks.length>60)b.marks.shift();
+ b.impacts++;b.dirty=true;
+ practice.focus=a.id-1;practice.revision++
+}
+function rangeTags(){
+ for(const a of units.slice(1)){
+ const tag=a.tag,v=new V(a.x,faceY+faceSize/2+.19,a.z).project(cam);
+ tag.hidden=v.z>=1||v.z<=-1||Math.abs(v.x)>1||Math.abs(v.y)>1;
+ if(tag.hidden)continue;
+ tag.style.left=(v.x*50+50)+'%';tag.style.top=(50-v.y*50)+'%';
+ tag.style.color=a.board.color;tag.style.setProperty('--life',a.hp/a.board.maxHp*100+'%');
+ const label=a.name+'  /  '+distance(player,a).toFixed(1)+' m  ·  '+(!a.hp?'恢复中':a.blur?'干扰中':a.hp+' HP');
+ if(tag.firstChild.nodeValue!==label)tag.firstChild.nodeValue=label
+ }
+}
+function configurePractice(on){
+ document.body.classList.toggle('inRange',on);
+ $('switchRange').hidden=!on;
+ $('testHint').hidden=!on||practice.variant!=='skills';
+ if(on)$('rangeName').textContent=rangeNames[practice.variant];
+ $('pause').querySelector('h2').textContent=on?'练习暂停':'对战暂停';
+ $('resume').textContent=on?'继续练习':'继续对战';
+ $('pauseScores').textContent=on?'弹着记录 [ · ]':'查看战绩 [ · ]';
+ $('viewScores').firstChild.nodeValue=on?'弹着记录 ':'查看战绩 ';
+ const metrics=$('metrics');
+ if(on)$('rangeGuide').append(metrics);
+ else $('radar').after(metrics);
+ $('boardTitle').textContent=on?'弹着记录':'本局战绩';
+ $('boardRows').replaceChildren();delete $('boardRows').dataset.state;
+ $('shop').querySelector('h2').textContent=on?'靶场装备库':'装备商店';
+ $('closeShop').textContent=(on?'返回靶场':'返回对战')+'　[ TAB ]'
+}
+function practiceLimit(id){
+ if(id>=ARMOR)return player.armor===product(id).points?'已装备':'';
+ if(id>=BOMB)return '';
+ return current===id&&player.kit[slot].ammo===weapons[id].cap?'已装备':''
+}
+function takePracticeItem(id){
+ const w=product(id);
+ if(id>=ARMOR)player.armor=w.points;
+ else if(id>=BOMB){
+ player.kit[3]=pouch([id,...player.kit[3].types.slice(0,bombMax-1)]);
+ equip(3,true)
+ }else{
+ const s=gearSlot(id);
+ player.kit[s]=item(id);equip(s,true);
+ if(practice.variant==='skills'&&testItems.includes(id)){
+ practice.test=testItems.indexOf(id);
+ if(w.effect==='heal')player.hp=50
+ }
+ }
+ beep(640);notify('已装备 '+w.name,.75);shop()
+}
+function returnToPad(){
+ resetInput();pitch=0;
+ Object.assign(player,{x:0,y:0,z:padZ,vy:0,yaw:0,step:0,motion:0,prone:false,flat:0,duck:0});
+ notify('已回到起点',.7)
+}
+function resetPractice(){
+ for(const p of pulses)scene.remove(p.obj);
+ pulses=[];clearFires();
+ for(const f of fx)if(f.trail)f.t=0;
+ const {variant,test}=practice;
+ practice=newPractice(variant);practice.test=test;player.kills=player.blur=0;
+ clearSkillFx();
+ if(variant==='moving')moveTargets(0);
+ if(variant==='skills')player.hp=50;
+ for(const a of units.slice(1)){
+ a.board.marks.length=0;a.board.impacts=0;a.board.dirty=true;
+ a.deaths=a.blur=0;respawn(a)
+ }
+ markTime=0;shoot=false;
+ if(!$('scoreBoard').hidden)renderRangeReport();
+ notify('练习记录已清空',.85)
+}
+const accuracy=()=>practice.shots?(practice.hits*100/practice.shots).toFixed(1)+'%':'—';
+function practiceSummary(){
+ return '命中 '+practice.hits+' / '+practice.shots+'　命中率 '+accuracy()+'　击破 '+player.kills
+}
+function rangeHud(){
+ const a=units[practice.focus+1],b=a.board;
+ const key=[practice.shots,practice.hits,player.kills,practice.revision].join('/');
+ if(practice.display===key)return;
+ practice.display=key;
+ $('practiceShots').textContent=practice.shots;
+ $('practiceHits').textContent=practice.hits;
+ $('practiceRate').textContent=accuracy();
+ $('practiceClears').textContent=player.kills;
+ $('lastBoard').textContent=a.name+' 靶';
+ $('lastBoard').style.color=b.color;
+ $('lastImpact').textContent=practice.lastHit===null?'等待命中':practice.lastHit?'最近命中':'本次未命中';
+ drawFace($('impactMap').getContext('2d'),b)
+}
+function renderRangeReport(){
+ const list=$('boardRows');
+ $('boardInfo').textContent=practiceSummary()+'　·　每靶保留最近 60 个落点，红点为最新命中　·　T 重置';
+ if(list.children.length!==3){
+ list.replaceChildren();
+ for(const a of units.slice(1)){
+ const card=document.createElement('section');card.className='rangeCard';
+ card.style.setProperty('--accent',a.board.color);
+ card.innerHTML='<h3>'+a.name+' 靶 <small></small></h3><canvas width="512" height="512"></canvas><div></div>';
+ list.append(card)
+ }
+ }
+ for(const a of units.slice(1)){
+ const card=list.children[a.id-1];
+ card.querySelector('small').textContent=a.hp+' HP';
+ card.querySelector('div').textContent='落点 '+a.board.impacts+'　·　击破 '+a.deaths;
+ if(card.key!==practice.revision||card.session!==practice){
+ card.session=practice;
+ drawFace(card.querySelector('canvas').getContext('2d'),a.board);
+ card.key=practice.revision
+ }
+ }
+}
+const rangeNames={fixed:'固定靶',moving:'移动靶',skills:'特殊技能测试'};
+const testItems=['arc','heal','spread'].map(effect=>weapons.findIndex(w=>w.effect===effect));
+let rangeFromPlay=false;
+function openRangeSelect(){
+ rangeFromPlay=mode==='play';
+ if(rangeFromPlay)pause();
+ $('rangeIntro').textContent=practice?'切换会重置当前记录和装备。按 Esc 取消。':'个人练习不限时，按 Tab 免费试用所有装备。';
+ for(const card of $('rangeOptions').children)card.classList.toggle('current',card.dataset.range===practice?.variant);
+ $('rangeSelect').hidden=false
+}
+function closeRangeSelect(){
+ $('rangeSelect').hidden=true;
+ if(rangeFromPlay)resume()
+}
+$('cancelRange').onclick=closeRangeSelect;
+for(const card of $('rangeOptions').children)card.onclick=()=>{
+ $('rangeSelect').hidden=true;
+ start(true,card.dataset.range)
+};
+function testSkill(index){
+ const id=testItems[index];
+ practice.test=index;
+ resetPractice();returnToPad();
+ player.kit[2]=item(id);equip(2,true);
+ cooldown=0;noticeTime=0;
+ updateTestHint()
+}
+function updateTestHint(){
+ if(practice.variant!=='skills')return;
+ const label=skillInfo[weapons[current].effect];
+ const msg=label?.condition?label.name+'　·　'+label.condition:'按 V 试用连锁、虹吸和散射';
+ if($('testHint').dataset.value===msg)return;
+ $('testHint').dataset.value=msg;
+ $('testHint').innerHTML='<kbd>V</kbd> 切换技能　 <span>'+msg+'</span>'
+}
+
+// Gameplay applies the effect first. Only confirmed events reach this visual layer.
+const skillInfo={
+ arc:{name:'连锁电击',icon:'ϟ',condition:'命中后自动连锁至 7 米内另一目标',passive:true},
+ heal:{name:'生命虹吸',icon:'✚',condition:'命中时恢复生命，满血时不再增加',passive:true},
+ spread:{name:'七束散射',icon:'✹',condition:'每次开火自动发出七束能量',passive:true},
+ comet:{name:'彗尾拖影',icon:'☄'},
+ flux:{name:'流光脉冲',icon:'≋'},
+ prism:{name:'棱镜折光',icon:'◇'},
+ polar:{name:'极地光环',icon:'◎'},
+ aurora:{name:'极光星芒',icon:'✦'}
+};
+function skillDetails(w,id){
+ let active='无',passive='无',detail=w.trait,label='触发条件';
+ const info=skillInfo[w.effect];
+ if(id>=ARMOR){passive='护甲吸收';detail='受到伤害时先消耗护甲。新护甲替换当前护甲，阵亡后清空。'}
+ else if(id>=BOMB){active='投掷';detail='按 4 选中，左键投出，碰撞时生效。'+w.trait}
+ else if(info?.passive){
+ passive=info.name;
+ if(w.effect==='arc')detail='命中后，在首个目标周围 '+w.arcRange+' 米内，自动连锁到最近的无遮挡、无保护对手，造成 '+w.arcDamage+' 点伤害。';
+ if(w.effect==='heal')detail='命中未受保护的对手时恢复 '+w.healAmount+' 点生命，上限 100。满血时不增加。';
+ if(w.effect==='spread')detail='开火自动发出 '+w.beams+' 束能量。每束命中造成 '+w.damage+' 点伤害，可叠加。'
+ }else{
+ label=info?'开火特效':'装备特点';
+ if(info)detail=info.name+'（仅视觉）。'+w.trait
+ }
+ return '<div class="skillInfo"><div><span>主动技能 <b>'+active+'</b></span><span>被动技能 <b>'+passive+'</b></span></div><p><strong>'+label+'</strong> '+detail+'</p></div>'
+}
+const skillCanvas=$('skillLayer'),ink=skillCanvas.getContext('2d');
+const bursts=[];
+let toastLeft=0,lastStyle='',lastStyleTime=-1;
+function clearSkillFx(){
+ bursts.length=0;toastLeft=0;lastStyle='';lastStyleTime=-1;
+ $('skillToast').hidden=true;skillCanvas.hidden=true;endRecovery()
+}
+function skillMessage(effect,detail){
+ const info=skillInfo[effect],box=$('skillToast');
+ const fresh=box.hidden||box.dataset.effect!==effect;
+ box.dataset.effect=effect;
+ box.style.setProperty('--fx',effectColors[effect]);
+ box.querySelector('i').textContent=info.icon;
+ box.querySelector('strong').textContent=info.name;
+ box.querySelector('span').textContent=detail;
+ box.hidden=false;toastLeft=info.passive?1.22:.8;
+ if(fresh)box.animate([{opacity:.1,transform:'translate(-50%,10px) scale(.9)'},{opacity:1,transform:'translate(-50%,0) scale(1)'}],{duration:145})
+}
+function queueSkill(effect,life,data){
+ if(bursts.length>=14)bursts.shift();
+ bursts.push({effect,life,age:0,...data})
+}
+function showAbility(effect,owner,from,to,value){
+ const local=owner===player;
+ if(effect==='heal'){
+ if(!value||!to.hp)return;
+ if(local)beginRecovery(value);
+ else if(visible(player,to))queueSkill('heal',.58,{unit:to});
+ return
+ }
+ if(effect!=='arc'||(!local&&(!visible(player,from)||!visible(player,to))))return;
+ // A repeat between the same two targets replaces the fading discharge.
+ const previous=bursts.findIndex(f=>f.effect==='arc'&&f.from===from&&f.to===to);
+ if(previous>=0)bursts.splice(previous,1);
+ queueSkill('arc',.68,{from,to,a:toVec(from),b:toVec(to),value:local?value:0,bolt:createBolt()});
+ if(local)beep(950,.12,.035,'triangle',160)
+}
+function showShotEffect(w,end){
+ const effect=w.effect,info=skillInfo[effect];
+ if(!info||info.passive)return;
+ const fresh=effect!==lastStyle||elapsed-lastStyleTime>.55;
+ if(fresh)skillMessage(effect,'开火特效');
+ if(fresh||!bursts.some(f=>f.effect===effect&&f.age<.115))queueSkill(effect,.32,{end});
+ lastStyle=effect;lastStyleTime=elapsed
+}
+function projectFx(v){
+ const p=v.clone().project(cam);
+ if(p.z>1||p.z< -1||Math.abs(p.x)>3||Math.abs(p.y)>3)return null;
+ return {x:(1+p.x)*innerWidth*.5,y:(1-p.y)*innerHeight*.5}
+}
+function strokeFx(points,width,color){
+ ink.beginPath();
+ for(const p of points)ink.lineTo(p.x,p.y);
+ ink.strokeStyle=color;ink.lineWidth=width;ink.stroke()
+}
+function ringFx(p,r,width,color,sides=0,angle=0){
+ if(sides){
+ const chain=[];
+ for(let i=0;i<=sides;i++){
+ const a=angle+i*Math.PI*2/sides;
+ chain.push({x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r})
+ }
+ strokeFx(chain,width,color)
+ }else{
+ ink.beginPath();ink.arc(p.x,p.y,r,0,2*Math.PI);
+ ink.lineWidth=width;ink.strokeStyle=color;ink.stroke()
+ }
+}
+function flareFx(p,n,r,color,angle){
+ for(let i=0;i<n;i++){
+ const a=angle+i*2*Math.PI/n,d=r*(i%2?.72:1);
+ strokeFx([.57,1].map(k=>({x:p.x+Math.cos(a)*d*k,y:p.y+Math.sin(a)*d*k})),2.6,color)
+ }
+}
+function shotFx(f,u,s){
+ const color=effectColors[f.effect],r=(15+35*u)*s;
+ const center={x:innerWidth/2,y:innerHeight/2};
+ const p=projectFx(f.end)||center;
+ if(f.effect==='prism'){
+ for(let i=0;i<3;i++)ringFx(p,r*(1+i*.33),2*s,['#7cefff',color,'#fff'][i],4,u+i*.1)
+ }else if(f.effect==='polar'){
+ for(let i=0;i<3;i++)ringFx(p,r*(1+i*.35),2*s,i===1?'#fff':color,6,Math.PI/2)
+ }else if(f.effect==='aurora'){
+ flareFx(p,16,r*1.75,color,u*.65);ringFx(p,r,2*s,'#fff1b7',8,-u)
+ }else{
+ const n=f.effect==='flux'?3:5;
+ for(let i=0;i<n;i++){
+ const angle=i*Math.PI*2/n+u*2;
+ ink.beginPath();ink.arc(p.x,p.y,r*(i%2?.9:1.15),angle,angle+(n===3?1.35:.67));
+ ink.lineWidth=3*s;ink.strokeStyle=i===1?'#fff':color;ink.stroke()
+ }
+ }
+}
+function paintSkills(dt){
+ stepRecovery(dt);
+ const box=$('skillToast');
+ if(toastLeft>0){
+ toastLeft=Math.max(0,toastLeft-dt);box.style.opacity=Math.min(1,toastLeft*5);
+ if(!toastLeft||!player.hp)box.hidden=true
+ }
+ if(!bursts.length){if(!skillCanvas.hidden)skillCanvas.hidden=true;return}
+ const scalePx=clamp(Math.min(devicePixelRatio,Math.sqrt(2400000/(innerWidth*innerHeight))),1,2);
+ const width=Math.round(innerWidth*scalePx),height=Math.round(innerHeight*scalePx);
+ if(skillCanvas.width!==width||skillCanvas.height!==height){
+ skillCanvas.width=width;skillCanvas.height=height
+ }
+ ink.setTransform(width/innerWidth,0,0,height/innerHeight,0,0);
+ skillCanvas.hidden=!!player.blur||!player.hp;
+ ink.clearRect(0,0,innerWidth,innerHeight);
+ const scale=clamp(innerHeight/850,.85,1.6);
+ ink.lineCap=ink.lineJoin='round';
+ for(let i=bursts.length-1;i>=0;i--){
+ const f=bursts[i],u=f.age/f.life;
+ if(u>=1){bursts.splice(i,1);continue}
+ f.age+=dt;
+ if(skillCanvas.hidden)continue;
+ ink.save();ink.globalAlpha=Math.min(1,(1-u)*2);
+ if(f.effect==='arc')arcFx(f,u,scale);
+ else if(f.effect==='heal')healFx(f,u,scale);
+ else shotFx(f,u,scale);
+ ink.restore()
+ }
+}
+// Soft, premultiplied falloff for the healing motes.
+function lightSprite(rgb){
+ const tile=document.createElement('canvas');
+ tile.width=tile.height=192;
+ const ctx=tile.getContext('2d'),g=ctx.createRadialGradient(96,96,0,96,96,96);
+ for(const [radius,alpha] of [[0,1],[.11,.83],[.3,.45],[.6,.12],[1,0]])
+ g.addColorStop(radius,'rgba('+rgb+','+alpha+')');
+ ctx.fillStyle=g;ctx.fillRect(0,0,192,192);
+ return tile
+}
+const leafLight=lightSprite('0,221,128'),mintLight=lightSprite('126,255,206');
+function glow(tile,x,y,w,h,alpha){
+ const old=ink.globalAlpha;
+ ink.globalAlpha=old*clamp(alpha,0,1);
+ ink.drawImage(tile,x-w,y-h,w*2,h*2);
+ ink.globalAlpha=old
+}
+
+// Paint the bloom once per drawing. Only transparent sprites are composited in combat.
+function dischargeSprite(path,w,h){
+ const tile=document.createElement('canvas'),p=new Path2D(path);
+ const density=2;
+ tile.width=w*density;tile.height=h*density;
+ const ctx=tile.getContext('2d');
+ ctx.scale(density,density);ctx.translate(w/2,h/2);
+ ctx.fillStyle='#dcfcff';
+ for(const [blur,color] of [[34,'#19729b'],[18,'#009bca'],[10,'#00c9ee'],[6,effectColors.arc],[2,'#8bf6ff']]){
+ ctx.shadowColor=color;ctx.shadowBlur=blur*density;
+ ctx.fill(p)
+ }
+ return tile
+}
+
+// Tapered ice-white ribbons. Each drawing starts at -200 and ends at 200.
+// Narrow waists, detached flecks and breaks move between exposures.
+const dischargeLinks=[
+ `M-200 0 Q-184 -2 -165 -12 L-149 -10 Q-133 -14 -117 -37
+ Q-108 -44 -102 -39 L-95 -13 Q-92 -6 -75 -9 L-72 -1 L-53 -2 L-35 9
+ L-54 2 L-81 7 L-81 -2 Q-105 4 -105 -7 L-110 -26 Q-122 -24 -143 -6
+ L-164 -4 Z
+ M-26 12 Q-16 13 -8 19 L0 32 L19 27 L-2 43 L-12 23 Z
+ M27 25 L48 6 L43 -1 L62 -1 Q75 -24 83 -22 L108 -13 L130 -17
+ L155 2 Q162 7 173 4 L200 0 L161 13 L129 -12 L108 -6
+ Q81 -18 75 -10 L65 4 L54 4 L56 9 Z
+ M-49 18 Q-45 14 -40 20 L-44 22 Z M95 -27 L101 -23 L97 -23 Z`,
+ `M-200 0 L-170 4 L-154 18 Q-139 27 -122 22 L-92 14 L-138 36
+ L-160 25 Q-166 13 -173 10 Z
+ M-83 11 L-65 -1 Q-57 -4 -48 -28 L-23 -23 L-3 -37
+ Q13 -46 17 -32 Q19 -20 33 -21 L29 -7 L51 7 L22 -4 L23 -14
+ Q11 -14 8 -28 L-20 -16 L-41 -17 Q-61 5 -83 11 Z
+ M55 12 L70 18 Q84 24 89 38 Q95 24 115 20 L117 13 L144 11
+ Q155 -6 170 -8 L200 0 L167 -2 L150 18 L126 19 L126 25
+ Q101 29 90 51 L80 32 Z
+ M-104 25 Q-101 21 -96 25 L-101 28 Z M34 11 L41 16 L37 16 Z`,
+ `M-200 0 L-161 -7 Q-150 -6 -148 -18 L-145 -33 L-131 -28
+ Q-115 -30 -98 -22 L-76 -6 Q-97 -17 -121 -17 L-139 -23
+ Q-138 1 -155 -1 Z
+ M-62 -2 Q-52 2 -44 0 L-32 14 L-44 9 Z
+ M-34 19 Q-17 23 -9 39 Q11 20 27 22 L58 17
+ L63 1 L77 0 Q83 -20 101 -31 L122 -19 L136 -18 L109 -12 L101 -19
+ Q89 -12 83 7 L71 6 L65 26 L30 25 Q13 27 -8 53 L-22 28 Z
+ M142 -16 L159 -8 Q176 -10 200 0 L159 -2 Z
+ M-67 7 Q-61 5 -60 11 L-64 12 Z M113 -5 L120 -1 L115 0 Z`
+].map(d=>dischargeSprite(d,480,184));
+
+// Broken arcs wrap the second hit, leaving its center visible.
+const dischargeHalo=dischargeSprite(`
+ M-73 -42 L-78 -56 Q-59 -55 -60 -74 Q-63 -85 -42 -102
+ Q-36 -112 -26 -103 L-9 -94 Q2 -85 8 -86 L20 -81
+ L5 -82 L-22 -97 Q-32 -105 -41 -94 Q-60 -81 -57 -70
+ L-55 -58 Q-54 -53 -70 -52 L-71 -41 Z
+ M48 -77 L61 -86 L74 -74 L69 -65 Q69 -81 59 -80 Z
+ M82 -71 Q91 -71 89 -65 Q84 -64 82 -71 Z
+ M-83 10 L-84 21 Q-104 30 -91 41 L-85 47 Q-92 65 -88 76
+ L-75 74 Q-60 80 -52 78 Q-43 77 -48 90
+ Q-25 94 -18 84 L-4 77 L-16 89 Q-26 94 -48 95
+ Q-55 92 -53 82 L-76 84 L-96 78 Q-83 43 -102 42
+ L-111 42 Q-109 35 -89 21 Z
+ M6 79 Q21 89 27 91 L40 88 L43 71 L44 96 L29 100 L13 91 Z
+ M84 43 Q89 39 88 45 L85 47 Z`,300,300);
+
+function createBolt(){
+ return {pose:Math.floor(Math.random()*dischargeLinks.length),flip:Math.random()<.5?-1:1}
+}
+function arcFx(f,u,s){
+ const a=projectFx(f.from.hp?toVec(f.from):f.a),b=projectFx(f.to.hp?toVec(f.to):f.b);
+ if(!a||!b)return;
+ const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+ if(len<2)return;
+ const beat=Math.floor(u*9),phase=u*9-beat;
+ const flash=.91+.09*(1-phase)**2;
+ const height=clamp(len/400,.43*s,1.32*s);
+ const front=Math.min(1,u*11);
+ ink.save();
+ ink.translate(a.x,a.y);ink.rotate(Math.atan2(dy,dx));
+ ink.scale(1,f.bolt.flip*(beat%2?-1:1));
+ if(front<1){
+ ink.beginPath();ink.rect(-len*.1,-100*height,len*(front+.1),200*height);ink.clip()
+ }
+ ink.globalAlpha*=flash*clamp((.78-u)*5,0,1);
+ const link=dischargeLinks[(f.bolt.pose+beat)%dischargeLinks.length];
+ const half=92*height*(1-.22*phase);
+ ink.drawImage(link,-len*.1,-half,len*1.2,half*2);
+ ink.restore();
+ if(front<1)return;
+ const radius=clamp(len*.18,32*s,78*s)*(.65+.4*Math.min(1,(u-.09)*7)+.16*u);
+ ink.save();ink.translate(b.x,b.y);
+ ink.rotate(f.bolt.flip*(.52*u+.2*Math.sin(beat*2))+(beat>=5?Math.PI:0));
+ ink.scale(f.bolt.flip,1);
+ ink.globalAlpha*=flash;
+ ink.drawImage(dischargeHalo,-radius*1.5,-radius*1.5,3*radius,3*radius);
+ ink.restore();
+ if(f.value){
+ const x=clamp(b.x+(dx<0?-1:1)*(radius+18*s),20*s,innerWidth-20*s);
+ const y=Math.max(21*s,b.y-(30+37*u)*s);
+ ink.font='bold '+Math.round(s*19)+'px Consolas,monospace';ink.textAlign='center';
+ ink.lineWidth=3*s;ink.strokeStyle='#101828';ink.strokeText('−'+f.value,x,y);
+ ink.fillStyle=effectColors.arc;ink.fillText('−'+f.value,x,y)
+ }
+}
+
+// Keep the numeric HP authoritative and ease only the restored segment.
+// Damage and resets cancel the highlight.
+let recovery=null;
+function endRecovery(){
+ if(!recovery)return;
+ recovery=null;
+ $('health').classList.remove('recovering');
+ $('restored').style.opacity=0
+}
+function updateHealthBar(){
+ if(recovery&&player.hp!==recovery.hp)endRecovery();
+ if(!recovery)$('hpbar').firstChild.style.width=player.hp+'%'
+}
+function beginRecovery(gain){
+ const from=Math.max(0,player.hp-gain);
+ recovery={age:0,hp:player.hp,from};
+ $('health').classList.add('recovering');
+ const fill=$('restored').style;
+ fill.left=from+'%';fill.width=(player.hp-from)+'%';
+ fill.opacity=1;fill.transform='scaleX(0)';
+ $('hpbar').firstChild.style.width=from+'%';
+ // Avoid stacking several full-screen glows during repeated hits.
+ const prev=bursts.find(f=>f.effect==='heal'&&!f.unit);
+ if(prev){
+ const next=Math.min(prev.age,.13);
+ prev.offset+=prev.age-next;prev.age=next
+ }else queueSkill('heal',.83,{offset:0})
+}
+function stepRecovery(dt){
+ if(!recovery)return;
+ if(!player.hp||player.hp!==recovery.hp||recovery.age>.82){endRecovery();return}
+ recovery.age+=dt;
+ const fill=$('restored').style;
+ const t=1-(1-clamp(recovery.age/.23,0,1))**3;
+ fill.transform='scaleX('+t+')';
+ $('hpbar').firstChild.style.width=(recovery.from+(player.hp-recovery.from)*t)+'%';
+ fill.opacity=clamp((.82-recovery.age)*2.4,0,1)
+}
+function healFx(f,u,s){
+ const opacity=Math.min(1,u*7)*Math.pow(1-u,1.3);
+ ink.globalCompositeOperation='lighter';
+ const W=innerWidth,H=innerHeight;
+ if(f.unit){
+ if(!f.unit.hp||!visible(player,f.unit))return;
+ const center=toVec(f.unit);center.y-=.48;
+ const p=projectFx(center);if(!p)return;
+ const r=clamp(H/Math.max(1,distance(player,f.unit)),10,110*s);
+ glow(leafLight,p.x,p.y,r*.87,r*1.26,.78*opacity);
+ for(let i=0;i<9;i++){
+ const x=p.x+Math.cos(i*2.4+u*1.6)*r*.36,y=p.y+r*(.7-u*1.45-(i%4)*.14);
+ glow(mintLight,x,y,3*s,7*s,opacity)
+ }
+ return
+ }
+ // Keep the center clear. Diffuse light and small rising streaks stay close
+ // to the player's lower field of view, without a stream from the target.
+ if(!recovery)return;
+ const phase=u+f.offset/f.life;
+ const strength=opacity*(.70+.3*Math.sin(Math.PI*u));
+ for(const side of [-1,1]){
+ const x=side<0?0:W;
+ glow(leafLight,x,H*1.03,W*.52,H*.64,.78*strength);
+ glow(leafLight,x,H*.83,W*.095,H*.55,.58*strength);
+ glow(mintLight,x,H*1.04,W*.4,H*.18,.44*strength);
+ for(let i=0;i<16;i++){
+ const k=(i*.618+(side>0?.2:0))%1,travel=(phase*1.18+i*.223)%1;
+ const px=x-side*(k*k*.37*W+Math.sin(i*7+travel*3)*10*s);
+ const py=H*(1.02-travel*(.18+.29*(1-k)));
+ const brightness=Math.sin(travel*Math.PI)*opacity;
+ glow(mintLight,px,py,3.2*s,11*s,brightness*.66);
+ glow(mintLight,px,py,1.4*s,3.5*s,brightness)
+ }
+ }
+ glow(leafLight,W*.46,H*1.04,W*.68,H*.21,.39*strength)
+}
 const departments=[
  [0,...Array.from({length:BOMB-2},(_,i)=>i+2).sort((a,b)=>weapons[a].cost-weapons[b].cost)],
  rules.throwables.map((_,i)=>BOMB+i),
@@ -2805,24 +3700,25 @@ function preview(id){
  const w=product(id);
  previewId=id;
  for(const row of $('goods').children)row.classList.toggle('chosen',Number(row.dataset.id)===id);
- let lines,trait=w.trait;
+ let lines;
  if(id>=ARMOR){
  lines=[['当前护甲',player.armor,80],['购买后护甲',w.points,80],['增加护甲','+'+Math.max(0,w.points-player.armor)]];
- trait='先消耗护甲，再扣生命。购买会替换当前护甲，不能叠加。被击败后清空。'
  }else if(id>=BOMB){
  lines=[['作用半径',w.radius+' 米',7],['持续时间',w.duration?w.duration+' 秒':'瞬间'],['当前携带',player.kit[3].types.filter(t=>t===id).length+' 枚']];
  }else{
  const rate=+(1/w.gap).toFixed(2);
- lines=[['单发伤害',w.effect==='spread'?w.damage+' × 7':w.damage,150,w.damage*(w.effect==='spread'?7:1)],
+ lines=[['单发伤害',w.effect==='spread'?w.damage+' × '+w.beams:w.damage,150,w.damage*(w.beams||1)],
  ['射速',rate+' 次/秒',16,rate],['弹匣',w.cap+' 发',80,w.cap],
  ['换弹时间',w.reload+' 秒'],['开镜倍率',w.magnification+'×']]
  }
- $('preview').innerHTML='<div class="bar"><small>'+(!id?'初始手枪':id<BOMB?'主枪':id<ARMOR?'投掷物':'防具')+'</small><span class="gold">'+(id?'◈ '+w.cost:'初始配发')+'</span></div>'+
- '<div class="displayItem">'+productIcon(id)+'</div><h3>'+w.name+'</h3><p>'+trait+'</p>'+
+ $('preview').innerHTML='<div class="bar"><small>'+(!id?'初始手枪':id<BOMB?'主枪':id<ARMOR?'投掷物':'防具')+'</small><span class="gold">'+(practice?'免费':id?'◈ '+w.cost:'初始配发')+'</span></div>'+
+ '<div class="displayItem">'+productIcon(id)+'</div><h3>'+w.name+'</h3>'+skillDetails(w,id)+
  lines.map(([key,value,max,n=parseFloat(value)])=>'<div class="stat"><span>'+key+'</span><i>'+(max?'<em style="width:'+Math.min(100,n/max*100)+'%"></em>':'')+'</i><b>'+value+'</b></div>').join('')
 }
 function purchase(id){
- if(!id||!player.hp)return;
+ if(!player.hp)return;
+ if(practice)return takePracticeItem(id);
+ if(!id)return;
  const w=product(id),owned=id<BOMB&&player.kit[2]?.id===id;
  if(!owned&&w.cost>coins)return;
  if(net){send('buy',{value:id});return}
@@ -2844,9 +3740,13 @@ function shop(){
  list.scrollTop=0;show('shop')
  }
  const scroll=list.scrollTop;
- $('wallet').textContent='◈ '+coins+' 金币';
+ $('wallet').textContent=practice?'靶场专享　·　全部免费':'◈ '+coins+' 金币';
  const primary=player.kit[2],bombs=player.kit[3].ammo;
- $('shopInfo').textContent=[
+ $('shopInfo').textContent=practice?[
+ '任选枪支，点击免费装备。更换主枪会直接替换上一把。',
+ '已携带 '+bombs+' / '+bombMax+' 枚。新道具优先装备，满额时替换末位。按 4 切换种类。',
+ '当前护甲 '+player.armor+' 点。任意试用，直接替换现有护甲。'
+ ][department]:[
  primary?'购买新主枪将掉落'+weapons[primary.id].name+'。':'悬停查看属性，点击价格购买。主枪购买后自动装备。',
  '已携带 '+bombs+' / '+bombMax+' 枚。按 4 选择，再按 4 切换种类，左键投掷。',
  '当前护甲 '+player.armor+' 点。只能购买护甲值更高的防具。'
@@ -2859,11 +3759,13 @@ function shop(){
  for(const id of departments[department]){
  const row=document.createElement('div'),w=product(id),b=document.createElement('button');
  row.dataset.id=id;row.className='item';
- row.innerHTML=productIcon(id)+'<div><strong>'+w.name+'</strong><small>'+w.desc+'</small></div>';
+ const skill=skillInfo[w.effect];
+ const sub=skill?.passive?'被动 · '+skill.name:id>=BOMB&&id<ARMOR?'主动 · '+w.desc:w.desc;
+ row.innerHTML=productIcon(id)+'<div><strong>'+w.name+'</strong><small>'+sub+'</small></div>';
  const owned=id<BOMB&&primary?.id===id;
- const limit=!player.hp?'重生后':id===0?'初始':id>=ARMOR?(player.armor>=w.points?'已满足':''):id>=BOMB?(bombs>=bombMax?'已满':''):current===id?'已装备':'';
- b.className='button';b.disabled=!!limit||(!owned&&w.cost>coins);
- b.textContent=limit||(owned?'装备':'◈ '+w.cost);
+ const limit=practice?practiceLimit(id):!player.hp?'重生后':id===0?'初始':id>=ARMOR?(player.armor>=w.points?'已满足':''):id>=BOMB?(bombs>=bombMax?'已满':''):current===id?'已装备':'';
+ b.className='button';b.disabled=!!limit||(!practice&&!owned&&w.cost>coins);
+ b.textContent=limit||(practice?'免费':owned?'装备':'◈ '+w.cost);
  b.setAttribute('aria-label',w.name+' '+b.textContent);
  row.onmouseenter=row.onfocusin=row.onclick=()=>preview(id);
  b.onclick=e=>{e.stopPropagation();preview(id);purchase(id)};
@@ -2882,12 +3784,14 @@ function closeBoard(){
 function toggleBoard(){
  if(!$('scoreBoard').hidden)return closeBoard();
  if(!['play','pause'].includes(mode)||net&&!net.started)return;
+ if(practice)resetInput();
  $('scoreBoard').hidden=false;
  $('viewScores').setAttribute('aria-expanded','true');
  renderBoard();
  boardTimer=setInterval(renderBoard,250)
 }
 function renderBoard(){
+ if(practice)return renderRangeReport();
  const roster=net?room.members:[];
  const order=a=>net?roster.findIndex(m=>m.id===a.uid):a.id;
  const ranked=units.slice().sort((a,b)=>b.kills-a.kills||a.deaths-b.deaths||order(a)-order(b));
@@ -3279,11 +4183,14 @@ function syncItems(m){
  }
  for(const [id,obj] of net.orbs)if(!live.has(id)){scene.remove(obj);net.orbs.delete(id)}
 }
-function netEvent([kind,id,b,c]){
+function netEvent([kind,id,b,c,d,value]){
  if(kind==='wave'){pulseWave(new V(...id),b);burst(.29);beep(145,.55,.19,'sine',32);return}
  const a=net.people.get(id);
  if(!a)return;
- if(kind==='throw'){
+ if(kind==='skill'){
+ const from=net.people.get(c),to=net.people.get(d);
+ if(from&&to)showAbility(b,a,from,to,value)
+ }else if(kind==='throw'){
  if(a===player){throwTime=.34;beep(360,.23,.07,'triangle',1100)}
  }else if(kind==='shot'){
  const local=a===player,origin=toVec(a);
@@ -3291,7 +4198,11 @@ function netEvent([kind,id,b,c]){
  recoil=1;origin.add(new V(.2*(1-zoom),-.16,-.68).applyEuler(new T.Euler(pitch,a.yaw,0,'YXZ')))
  }else origin.y-=.34;
  burst(local?.26:.09/(1+distance(a,player)*.12),b===1);
- if(b!==1)for(const end of c)trace(origin,new V(...end),effectColors[weapons[b].effect]||colors[a.team])
+ if(b!==1){
+ const ends=c.map(v=>new V(...v));
+ for(const end of ends)trace(origin,end,effectColors[weapons[b].effect]||colors[a.team]);
+ if(local&&weapons[b].effect)showShotEffect(weapons[b],ends[0])
+ }
  }else if(kind==='hit'){
  const victim=net.people.get(b);
  if(!victim)return;
