@@ -3339,7 +3339,7 @@ const skillInfo={
  arc:{name:'连锁电击',icon:'ϟ',condition:'命中后自动连锁至 7 米内另一目标',passive:true},
  heal:{name:'生命虹吸',icon:'✚',condition:'命中时恢复生命，满血时不再增加',passive:true},
  spread:{name:'七束散射',icon:'✹',condition:'每次开火自动发出七束能量',passive:true},
- comet:{name:'彗尾拖影',icon:'☄'},
+ comet:{name:'彗尾拖影',toast:false},
  flux:{name:'流光脉冲',icon:'≋'},
  prism:{name:'棱镜折光',icon:'◇'},
  polar:{name:'极地光环',icon:'◎'},
@@ -3402,7 +3402,7 @@ function showShotEffect(w,end){
  const effect=w.effect,info=skillInfo[effect];
  if(!info||info.passive)return;
  const fresh=effect!==lastStyle||elapsed-lastStyleTime>.55;
- if(fresh)skillMessage(effect,'开火特效');
+ if(fresh&&info.toast!==false)skillMessage(effect,'开火特效');
  if(fresh||!bursts.some(f=>f.effect===effect&&f.age<.115))queueSkill(effect,.32,{end});
  lastStyle=effect;lastStyleTime=elapsed
 }
