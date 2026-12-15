@@ -368,11 +368,7 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 #rangeOptions span{font-size:14px;line-height:1.68;color:#baccde;margin:.6em 0 1.3em}
 #rangeOptions b{font-size:.96em;color:var(--tint);margin-top:auto}
 #skillLayer{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
-#skillToast,#testHint{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
-#skillToast{top:68%;display:flex;align-items:center;gap:.72em;background:linear-gradient(120deg,#061424fa,#0b1f33ec);padding:.54em 1.25em .54em .8em;border-left:4px solid var(--fx);border-bottom:1px solid var(--fx);box-shadow:0 6px 20px #02091270}
-#skillToast i{font:900 2.1em/1 Arial;color:var(--fx);text-shadow:0 0 10px var(--fx)}
-#skillToast strong{font-size:1.1em;color:var(--fx);display:block;letter-spacing:.06em}
-#skillToast span{display:block;font-size:.87em;font-weight:600;color:#fff;margin-top:.1em}
+#testHint{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
 #testHint{top:calc(3% + 4.5em);background:#071627ed;padding:.54em 1em;font-size:.87em;color:#e6f4ff}
 #testHint kbd{color:var(--green)}
 #testHint span{color:#9deafa}
@@ -525,7 +521,6 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 </div></section></div>
 <div id="hud" hidden>
 <canvas id="skillLayer" hidden></canvas>
-<div id="skillToast" hidden><i></i><div><strong></strong><span></span></div></div>
 <div id="testHint" hidden></div>
 <div id="flashStatus" hidden>视野干扰</div>
 <div id="optic" hidden><svg viewBox="-400 -400 800 800" aria-hidden="true">
@@ -541,7 +536,7 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 <div id="matchCorner">
 <div id="lastCard"><div class="bar"><b id="lastBoard"></b><small id="lastImpact"></small></div><canvas id="impactMap" width="256" height="256"></canvas></div>
 <div id="personalStats" role="group" aria-label="本局个人战绩"><span>击杀 <b id="kills">0</b></span><span>死亡 <b id="deaths">0</b></span></div>
-<button id="viewScores" aria-controls="scoreBoard" aria-expanded="false">查看战绩 <kbd>·</kbd></button>
+<button id="viewScores" aria-controls="scoreBoard" aria-expanded="false">查看战绩 <kbd>~</kbd></button>
 <div id="feed"></div>
 </div><div id="tags"></div>
 <div id="health"><div id="stance" hidden>趴下中　左 Ctrl 起身</div><div class="bar"><b id="hp"></b><span class="gold" id="money"></span></div><div id="hpbar"><i></i><em id="restored"></em></div><div id="shield"><span id="armor"></span><i><em id="armorBar"></em></i></div></div>
@@ -552,19 +547,19 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 <div id="notice"></div><div id="respawn" hidden></div></div>
 <div class="cover" id="helpPanel" hidden><section class="panel"><h2>操作说明</h2>
 <p>单机模式与电脑进行 3v3，限时 3 分钟。联机模式支持 3v3 和 5v5，房主可以选择电脑难度补满空位。每次击败敌人得 1 分，个人获得 300 金币，时间结束时总分高的队伍获胜。</p>
-<p>靶场按 M 切换固定靶、移动靶和特殊技能测试。测试中按 V 换技能。Tab 免费选装备。G 回到起点，T 重置所有靶子和记录，按 · 查看三个靶面的弹着记录。每个靶子有 100 点生命，击破后自动恢复。</p>
+<p>靶场按 M 切换固定靶、移动靶和特殊技能测试。测试中按 V 换技能。Tab 免费选装备。G 回到起点，T 重置所有靶子和记录，按 ~ 查看三个靶面的弹着记录。每个靶子有 100 点生命，击破后自动恢复。</p>
 <div id="keys"></div><p>右键开关瞄准镜。跑动时准星扩大，停下或蹲下时收拢。小地图青色为跳台，金色为高台。用空格逐级跳上去。按 4 选择投掷物，再按 4 切换种类，左键投出。三种共可携带 3 枚。</p><p>R 手动换弹，F 丢下当前手枪或主枪。购买新主枪会丢下旧主枪。小地图绿菱形代表掉落装备，靠近按 E 可拾取或交换自己、队友或对手的装备。无人拾取时，装备会在 15 秒后消失。</p><p>Tab 打开商店，悬停可查看属性，点击价格购买。护甲先于生命消耗。被击败时清空护甲、掉落主枪和剩余投掷物，3 秒后仅携带小刀和手枪重生。联机时打开商店或菜单不会暂停对战。</p>
 <button class="primary" id="got">知道了</button></section></div>
 <div id="shop" class="cover" hidden><section class="panel"><div class="bar"><h2>装备商店</h2><span id="wallet" class="gold"></span></div><div id="departments"><button>枪支</button><button>投掷物</button><button>防具</button></div>
 <p id="shopInfo"></p><div id="inventory"><div id="goods"></div><aside id="preview"></aside></div><button class="primary" id="closeShop">返回对战　[ TAB ]</button></section></div>
-<div class="cover" id="pause" hidden><section class="panel"><div class="eyebrow">PAUSED</div><h2>对战暂停</h2><p id="where"></p><label class="bar">鼠标灵敏度<input id="sens" type="range" min="3" max="25" value="10"></label><label class="bar">音乐音量<input id="volume" type="range" min="0" max="100" value="45"></label><div class="row"><button class="button" id="pauseScores">查看战绩 [ · ]</button><button class="button" id="pauseDisplay">画面设置</button></div><button class="button" id="switchRange" hidden>切换练习模式　[ M ]</button><button class="primary" id="resume">继续对战</button><div class="row"><button class="button" id="pauseMusic"></button><button class="button" id="pauseSound"></button></div><button class="button back">返回大厅</button></section></div>
+<div class="cover" id="pause" hidden><section class="panel"><div class="eyebrow">PAUSED</div><h2>对战暂停</h2><p id="where"></p><label class="bar">鼠标灵敏度<input id="sens" type="range" min="3" max="25" value="10"></label><label class="bar">音乐音量<input id="volume" type="range" min="0" max="100" value="45"></label><div class="row"><button class="button" id="pauseScores">查看战绩 [ ~ ]</button><button class="button" id="pauseDisplay">画面设置</button></div><button class="button" id="switchRange" hidden>切换练习模式　[ M ]</button><button class="primary" id="resume">继续对战</button><div class="row"><button class="button" id="pauseMusic"></button><button class="button" id="pauseSound"></button></div><button class="button back">返回大厅</button></section></div>
 <div class="cover" id="result" hidden><section class="panel"><div class="eyebrow">MATCH REPORT</div><h2 id="outcome"></h2><div id="summary"></div><p id="details"></p><button id="again" class="primary">再来一局</button><button class="button back">返回大厅</button></section></div>
 <div class="cover" id="error" hidden><section class="panel"><h2>无法启动 3D 画面</h2><p>请在电脑上使用支持 WebGL 的 Chrome 或 Edge，并开启浏览器的图形加速。</p><button class="button back">返回大厅</button></section></div>
 <div id="lan" class="cover" hidden><section id="lanCard" class="panel"></section></div>
 <div id="lanAlert" role="status" hidden></div>
 <div id="scoreBoard" class="cover" hidden><section class="panel" role="dialog" aria-labelledby="boardTitle">
 <div class="bar"><div><div class="eyebrow">RIFT OPS　/　SCOREBOARD</div><h2 id="boardTitle">本局战绩</h2></div>
-<button id="closeScores" class="button">关闭　[ · ]</button></div>
+<button id="closeScores" class="button">关闭　[ ~ ]</button></div>
 <div id="boardInfo"></div><div id="boardRows" class="netCols"></div>
 </section></div>
 <div id="reconnecting" role="status" hidden></div>
@@ -585,7 +580,7 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 <div><kbd>左键</kbd> 攻击 / 投掷　<kbd>右键</kbd> 开镜</div>
 <div><kbd>1 – 4</kbd> 选装备　再按 <kbd>4</kbd> 切换投掷物</div>
 <div><kbd>R</kbd> 换弹　<kbd>F</kbd> 丢弃　<kbd>E</kbd> 拾取</div>
-<div><kbd>Q</kbd> 切换装备　<kbd>·</kbd> 查看战绩</div></div>
+<div><kbd>Q</kbd> 切换装备　<kbd>~</kbd> 查看战绩</div></div>
 <div id="briefBuy"><kbd>Tab</kbd> 打开商店　每次击败对手获得 300 金币。悬停查看属性，点击价格购买。</div>
 <div class="bar"><span id="loadTimer"></span><b id="loadPercent"></b></div><div id="loadTrack"><i id="progressFill"></i></div>
 </section></div>
@@ -1428,7 +1423,7 @@ levels.forEach((n,i)=>{
  b.onclick=()=>{level=i;choose('levels',i);beep(370+i*110)};$('levels').append(b);
 });
 choose('levels',level);choose('maps',stage);
-$('keys').innerHTML=[['移动','WASD'],['转动视角','鼠标'],['攻击 / 投掷','左键'],['切换开镜','右键'],['跳跃','Space'],['蹲下','Shift'],['趴下 / 起身','左 Ctrl'],['查看战绩','·（Tab 上方）'],['小刀','1'],['手枪','2'],['步枪 / 主枪','3'],['投掷物 / 切换种类','4'],['切换武器','Q'],['手动换弹','R'],['丢弃枪支','F'],['拾取 / 交换枪支','E'],['商店','Tab'],['暂停','Esc']].map(([t,k])=>'<div>'+t+'<kbd>'+k+'</kbd></div>').join('');
+$('keys').innerHTML=[['移动','WASD'],['转动视角','鼠标'],['攻击 / 投掷','左键'],['切换开镜','右键'],['跳跃','Space'],['蹲下','Shift'],['趴下 / 起身','左 Ctrl'],['查看战绩','~（Tab 上方）'],['小刀','1'],['手枪','2'],['步枪 / 主枪','3'],['投掷物 / 切换种类','4'],['切换武器','Q'],['手动换弹','R'],['丢弃枪支','F'],['拾取 / 交换枪支','E'],['商店','Tab'],['暂停','Esc']].map(([t,k])=>'<div>'+t+'<kbd>'+k+'</kbd></div>').join('');
 function audioReady(musicOnly=false){
  if((!sound&&!musicOnly)||!window.AudioContext)return;
  ac??=new AudioContext();
@@ -3204,7 +3199,7 @@ function configurePractice(on){
  if(on)$('rangeName').textContent=rangeNames[practice.variant];
  $('pause').querySelector('h2').textContent=on?'练习暂停':'对战暂停';
  $('resume').textContent=on?'继续练习':'继续对战';
- $('pauseScores').textContent=on?'弹着记录 [ · ]':'查看战绩 [ · ]';
+ $('pauseScores').textContent=on?'弹着记录 [ ~ ]':'查看战绩 [ ~ ]';
  $('viewScores').firstChild.nodeValue=on?'弹着记录 ':'查看战绩 ';
  const metrics=$('metrics');
  if(on)$('rangeGuide').append(metrics);
@@ -3336,14 +3331,14 @@ function updateTestHint(){
 
 // Gameplay applies the effect first. Only confirmed events reach this visual layer.
 const skillInfo={
- arc:{name:'连锁电击',icon:'ϟ',condition:'命中后自动连锁至 7 米内另一目标',passive:true},
- heal:{name:'生命虹吸',icon:'✚',condition:'命中时恢复生命，满血时不再增加',passive:true},
- spread:{name:'七束散射',icon:'✹',condition:'每次开火自动发出七束能量',passive:true},
- comet:{name:'彗尾拖影',toast:false},
- flux:{name:'流光脉冲',icon:'≋'},
- prism:{name:'棱镜折光',icon:'◇'},
- polar:{name:'极地光环',icon:'◎'},
- aurora:{name:'极光星芒',icon:'✦'}
+ arc:{name:'连锁电击',condition:'命中后自动连锁至 7 米内另一目标',passive:true},
+ heal:{name:'生命虹吸',condition:'命中时恢复生命，满血时不再增加',passive:true},
+ spread:{name:'七束散射',condition:'每次开火自动发出七束能量',passive:true},
+ comet:{name:'彗尾拖影'},
+ flux:{name:'流光脉冲'},
+ prism:{name:'棱镜折光'},
+ polar:{name:'极地光环'},
+ aurora:{name:'极光星芒'}
 };
 function skillDetails(w,id){
  let active='无',passive='无',detail=w.trait,label='触发条件';
@@ -3363,21 +3358,10 @@ function skillDetails(w,id){
 }
 const skillCanvas=$('skillLayer'),ink=skillCanvas.getContext('2d');
 const bursts=[];
-let toastLeft=0,lastStyle='',lastStyleTime=-1;
+let lastStyle='',lastStyleTime=-1;
 function clearSkillFx(){
- bursts.length=0;toastLeft=0;lastStyle='';lastStyleTime=-1;
- $('skillToast').hidden=true;skillCanvas.hidden=true;endRecovery()
-}
-function skillMessage(effect,detail){
- const info=skillInfo[effect],box=$('skillToast');
- const fresh=box.hidden||box.dataset.effect!==effect;
- box.dataset.effect=effect;
- box.style.setProperty('--fx',effectColors[effect]);
- box.querySelector('i').textContent=info.icon;
- box.querySelector('strong').textContent=info.name;
- box.querySelector('span').textContent=detail;
- box.hidden=false;toastLeft=info.passive?1.22:.8;
- if(fresh)box.animate([{opacity:.1,transform:'translate(-50%,10px) scale(.9)'},{opacity:1,transform:'translate(-50%,0) scale(1)'}],{duration:145})
+ bursts.length=0;lastStyle='';lastStyleTime=-1;
+ skillCanvas.hidden=true;endRecovery()
 }
 function queueSkill(effect,life,data){
  if(bursts.length>=14)bursts.shift();
@@ -3395,14 +3379,13 @@ function showAbility(effect,owner,from,to,value){
  // A repeat between the same two targets replaces the fading discharge.
  const previous=bursts.findIndex(f=>f.effect==='arc'&&f.from===from&&f.to===to);
  if(previous>=0)bursts.splice(previous,1);
- queueSkill('arc',.68,{from,to,a:toVec(from),b:toVec(to),value:local?value:0,bolt:createBolt()});
+ queueSkill('arc',.68,{from,to,a:toVec(from),b:toVec(to),bolt:createBolt()});
  if(local)beep(950,.12,.035,'triangle',160)
 }
 function showShotEffect(w,end){
  const effect=w.effect,info=skillInfo[effect];
  if(!info||info.passive)return;
  const fresh=effect!==lastStyle||elapsed-lastStyleTime>.55;
- if(fresh&&info.toast!==false)skillMessage(effect,'开火特效');
  if(fresh||!bursts.some(f=>f.effect===effect&&f.age<.115))queueSkill(effect,.32,{end});
  lastStyle=effect;lastStyleTime=elapsed
 }
@@ -3456,11 +3439,6 @@ function shotFx(f,u,s){
 }
 function paintSkills(dt){
  stepRecovery(dt);
- const box=$('skillToast');
- if(toastLeft>0){
- toastLeft=Math.max(0,toastLeft-dt);box.style.opacity=Math.min(1,toastLeft*5);
- if(!toastLeft||!player.hp)box.hidden=true
- }
  if(!bursts.length){if(!skillCanvas.hidden)skillCanvas.hidden=true;return}
  const scalePx=clamp(Math.min(devicePixelRatio,Math.sqrt(2400000/(innerWidth*innerHeight))),1,2);
  const width=Math.round(innerWidth*scalePx),height=Math.round(innerHeight*scalePx);
@@ -3596,13 +3574,6 @@ function arcFx(f,u,s){
  ink.globalAlpha*=flash;
  ink.drawImage(dischargeHalo,-radius*1.5,-radius*1.5,3*radius,3*radius);
  ink.restore();
- if(f.value){
- const x=clamp(b.x+(dx<0?-1:1)*(radius+18*s),20*s,innerWidth-20*s);
- const y=Math.max(21*s,b.y-(30+37*u)*s);
- ink.font='bold '+Math.round(s*19)+'px Consolas,monospace';ink.textAlign='center';
- ink.lineWidth=3*s;ink.strokeStyle='#101828';ink.strokeText('−'+f.value,x,y);
- ink.fillStyle=effectColors.arc;ink.fillText('−'+f.value,x,y)
- }
 }
 
 // Keep the numeric HP authoritative and ease only the restored segment.
