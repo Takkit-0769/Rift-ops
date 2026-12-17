@@ -216,12 +216,15 @@ function showRoom(){
  trigger('begin',()=>send('begin'));trigger('shuffle',()=>send('shuffle'));trigger('settings',()=>settingsForm(true))
 }
 function showReport(result){
- const r=room,rows=result.rows,mvp=rows[0];
+ const r=room,rows=result.rows;
+ const winner=leadingTeam(result.score);
+ const mvp=selectMvp(rows,winner);
+ const award=mvp?`　　 <strong class="gold">MVP　${esc(mvp.name)}　${mvp.kills} 击杀</strong>`:'';
  const sides=[0,1].map(t=>`<section class="sidePanel ${t?'red':''}"><h3>${t?'红队':'蓝队'}　${result.score[t]} 分</h3>
  <div class="seat"><small>昵称</small><small>击杀 / 死亡</small></div>
  ${rows.filter(p=>p.team===t).map(p=>`<div class="seat"><strong class="${p.id===myId?'keyColor':''}">${esc(p.name)}${p===mvp?'&nbsp;<span role="img" aria-label="MVP" title="MVP">👑</span>':''}${p.online?'':' · 离线'}</strong><b>${p.kills} / ${p.deaths}</b></div>`).join('')}</section>`).join('');
- const outcome=result.score[0]===result.score[1]?'双方平局':result.score[0]>result.score[1]?'蓝队胜利':'红队胜利';
- panel('report',outcome,`<p>${mapNames[r.map]}　·　${formatMode(r.size)}　　 <strong class="gold">MVP　${esc(mvp.name)}　${mvp.kills} 击杀</strong></p>
+ const outcome=winner===null?'双方平局':winner===0?'蓝队胜利':'红队胜利';
+ panel('report',outcome,`<p>${mapNames[r.map]}　·　${formatMode(r.size)}${award}</p>
  <div class="netCols">${sides}</div><div class="row netActions"><button class="button backBtn" id="exitReport">退出房间</button><small id="reportTime"></small><button id="newRound" class="primary" ${myId===r.host?'':'hidden'}>返回房间</button></div>`);
  trigger('exitReport',()=>send('leave'));trigger('newRound',()=>send('return'));
  let end=Date.now()+15000;

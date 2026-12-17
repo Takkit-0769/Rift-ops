@@ -163,6 +163,8 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 .tag i:before{content:"";display:block;height:100%;width:var(--life);background:currentColor}
 #summary{display:flex;align-items:center;justify-content:center;gap:24px;font:bold 50px Bahnschrift,Arial;margin:22px 0;background:#02091666;padding:13px}
 #summary span{font-size:16px}
+#soloMvp{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;padding:12px 15px;background:linear-gradient(95deg,#ffc63421,#ffd85708);border-left:3px solid #ffdc6b}
+#soloMvp small{margin-left:auto;color:#e8e0cf;font-variant-numeric:tabular-nums}
 @media(max-aspect-ratio:6/5){#lobby{background-position:64% top}#lobby:before{background:#040a15aa}main{padding:0;justify-content:center}footer{justify-content:center;gap:1em;flex-wrap:wrap;height:auto;padding:1em 0}footer .en{display:none}}
 @media(max-width:620px){.brand{font-size:1.42em}.setup{width:100%}.map{height:6em}.tool:first-child{font-size:0}.tool:first-child svg{width:32px;height:32px;padding:5px}h1{font-size:4.4em}.item{grid-template-columns:1fr 84px}.item svg{display:none}.panel{padding:18px}#keys{grid-template-columns:1fr}#radar{width:82px}.score{font-size:1.1em}}
 @media(max-height:650px) and (min-width:621px){
@@ -553,7 +555,7 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 <div id="shop" class="cover" hidden><section class="panel"><div class="bar"><h2>装备商店</h2><span id="wallet" class="gold"></span></div><div id="departments"><button>枪支</button><button>投掷物</button><button>防具</button></div>
 <p id="shopInfo"></p><div id="inventory"><div id="goods"></div><aside id="preview"></aside></div><button class="primary" id="closeShop">返回对战　[ TAB ]</button></section></div>
 <div class="cover" id="pause" hidden><section class="panel"><div class="eyebrow">PAUSED</div><h2>对战暂停</h2><p id="where"></p><label class="bar">鼠标灵敏度<input id="sens" type="range" min="3" max="25" value="10"></label><label class="bar">音乐音量<input id="volume" type="range" min="0" max="100" value="45"></label><div class="row"><button class="button" id="pauseScores">查看战绩 [ ~ ]</button><button class="button" id="pauseDisplay">画面设置</button></div><button class="button" id="switchRange" hidden>切换练习模式　[ M ]</button><button class="primary" id="resume">继续对战</button><div class="row"><button class="button" id="pauseMusic"></button><button class="button" id="pauseSound"></button></div><button class="button back">返回大厅</button></section></div>
-<div class="cover" id="result" hidden><section class="panel"><div class="eyebrow">MATCH REPORT</div><h2 id="outcome"></h2><div id="summary"></div><p id="details"></p><button id="again" class="primary">再来一局</button><button class="button back">返回大厅</button></section></div>
+<div class="cover" id="result" hidden><section class="panel"><div class="eyebrow">MATCH REPORT</div><h2 id="outcome"></h2><div id="summary"></div><div id="soloMvp" hidden><b class="gold">MVP</b><strong></strong><span role="img" aria-label="MVP">👑</span><small></small></div><p id="details"></p><button id="again" class="primary">再来一局</button><button class="button back">返回大厅</button></section></div>
 <div class="cover" id="error" hidden><section class="panel"><h2>无法启动 3D 画面</h2><p>请在电脑上使用支持 WebGL 的 Chrome 或 Edge，并开启浏览器的图形加速。</p><button class="button back">返回大厅</button></section></div>
 <div id="lan" class="cover" hidden><section id="lanCard" class="panel"></section></div>
 <div id="lanAlert" role="status" hidden></div>
@@ -2999,7 +3001,9 @@ function start(training=false,variant='fixed'){
 }
 function finish(){
  show('result');beep(score[0]>=score[1]?700:300,.45);
- $('outcome').textContent=score[0]===score[1]?'双方平局':score[0]>score[1]?'蓝队胜利':'红队胜利';
+ const winner=leadingTeam(score),side=winner===0?'蓝队':'红队';
+ $('outcome').textContent=winner===null?'双方平局':side+'胜利';
+ showSoloMvp(winner,side);
  $('summary').innerHTML='<span style="color:var(--cyan)">蓝队</span>'+score[0]+' – '+score[1]+'<span style="color:var(--red)">红队</span>';
  $('details').textContent=mapNames[stage]+' / '+levels[level]+'　　个人击败 '+player.kills+'　阵亡 '+player.deaths+'　获得 '+player.kills*300+' 金币'
 }
@@ -3934,12 +3938,35 @@ function toggleBoard(){
  renderBoard();
  boardTimer=setInterval(renderBoard,250)
 }
+// Compare only members of the leading or winning team. Exact ties keep roster order.
+function leadingTeam(points){
+ return points[0]===points[1]?null:points[0]>points[1]?0:1
+}
+function compareStats(a,b){
+ return b.kills-a.kills||a.deaths-b.deaths
+}
+function selectMvp(rows,team){
+ if(team==null)return null;
+ let best=null;
+ for(const p of rows){
+ if(p.team!==team||p.drone||p.camera)continue;
+ if(!best||compareStats(p,best)<0)best=p
+ }
+ return best
+}
+function showSoloMvp(team,side){
+ const mvp=selectMvp(units,team),card=$('soloMvp');
+ card.hidden=!mvp;
+ if(!mvp)return;
+ card.querySelector('strong').textContent=mvp.name;
+ card.querySelector('small').textContent=side+'　·　'+mvp.kills+' 击杀 / '+mvp.deaths+' 阵亡'
+}
 function renderBoard(){
  if(practice)return renderRangeReport();
  const roster=net?room.members:[];
  const order=a=>net?roster.findIndex(m=>m.id===a.uid):a.id;
- const ranked=units.slice().sort((a,b)=>b.kills-a.kills||a.deaths-b.deaths||order(a)-order(b));
- const leader=ranked[0];
+ const ranked=units.slice().sort((a,b)=>compareStats(a,b)||order(a)-order(b));
+ const leader=selectMvp(ranked,leadingTeam(score));
  $('boardInfo').textContent=mapNames[stage]+'　·　'+formatMode(net?room.size:3)+'　·　'+clockText(timeLeft);
  const renderSide=team=>{
  const rows=ranked.filter(a=>a.team===team).map(a=>{
@@ -4182,12 +4209,15 @@ function showRoom(){
  trigger('begin',()=>send('begin'));trigger('shuffle',()=>send('shuffle'));trigger('settings',()=>settingsForm(true))
 }
 function showReport(result){
- const r=room,rows=result.rows,mvp=rows[0];
+ const r=room,rows=result.rows;
+ const winner=leadingTeam(result.score);
+ const mvp=selectMvp(rows,winner);
+ const award=mvp?`　　 <strong class="gold">MVP　${esc(mvp.name)}　${mvp.kills} 击杀</strong>`:'';
  const sides=[0,1].map(t=>`<section class="sidePanel ${t?'red':''}"><h3>${t?'红队':'蓝队'}　${result.score[t]} 分</h3>
  <div class="seat"><small>昵称</small><small>击杀 / 死亡</small></div>
  ${rows.filter(p=>p.team===t).map(p=>`<div class="seat"><strong class="${p.id===myId?'keyColor':''}">${esc(p.name)}${p===mvp?'&nbsp;<span role="img" aria-label="MVP" title="MVP">👑</span>':''}${p.online?'':' · 离线'}</strong><b>${p.kills} / ${p.deaths}</b></div>`).join('')}</section>`).join('');
- const outcome=result.score[0]===result.score[1]?'双方平局':result.score[0]>result.score[1]?'蓝队胜利':'红队胜利';
- panel('report',outcome,`<p>${mapNames[r.map]}　·　${formatMode(r.size)}　　 <strong class="gold">MVP　${esc(mvp.name)}　${mvp.kills} 击杀</strong></p>
+ const outcome=winner===null?'双方平局':winner===0?'蓝队胜利':'红队胜利';
+ panel('report',outcome,`<p>${mapNames[r.map]}　·　${formatMode(r.size)}${award}</p>
  <div class="netCols">${sides}</div><div class="row netActions"><button class="button backBtn" id="exitReport">退出房间</button><small id="reportTime"></small><button id="newRound" class="primary" ${myId===r.host?'':'hidden'}>返回房间</button></div>`);
  trigger('exitReport',()=>send('leave'));trigger('newRound',()=>send('return'));
  let end=Date.now()+15000;

@@ -588,7 +588,9 @@ function start(training=false,variant='fixed'){
 }
 function finish(){
  show('result');beep(score[0]>=score[1]?700:300,.45);
- $('outcome').textContent=score[0]===score[1]?'双方平局':score[0]>score[1]?'蓝队胜利':'红队胜利';
+ const winner=leadingTeam(score),side=winner===0?'蓝队':'红队';
+ $('outcome').textContent=winner===null?'双方平局':side+'胜利';
+ showSoloMvp(winner,side);
  $('summary').innerHTML='<span style="color:var(--cyan)">蓝队</span>'+score[0]+' – '+score[1]+'<span style="color:var(--red)">红队</span>';
  $('details').textContent=mapNames[stage]+' / '+levels[level]+'　　个人击败 '+player.kills+'　阵亡 '+player.deaths+'　获得 '+player.kills*300+' 金币'
 }

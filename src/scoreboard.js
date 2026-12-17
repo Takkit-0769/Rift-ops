@@ -14,12 +14,35 @@ function toggleBoard(){
  renderBoard();
  boardTimer=setInterval(renderBoard,250)
 }
+// Compare only members of the leading or winning team. Exact ties keep roster order.
+function leadingTeam(points){
+ return points[0]===points[1]?null:points[0]>points[1]?0:1
+}
+function compareStats(a,b){
+ return b.kills-a.kills||a.deaths-b.deaths
+}
+function selectMvp(rows,team){
+ if(team==null)return null;
+ let best=null;
+ for(const p of rows){
+ if(p.team!==team||p.drone||p.camera)continue;
+ if(!best||compareStats(p,best)<0)best=p
+ }
+ return best
+}
+function showSoloMvp(team,side){
+ const mvp=selectMvp(units,team),card=$('soloMvp');
+ card.hidden=!mvp;
+ if(!mvp)return;
+ card.querySelector('strong').textContent=mvp.name;
+ card.querySelector('small').textContent=side+'　·　'+mvp.kills+' 击杀 / '+mvp.deaths+' 阵亡'
+}
 function renderBoard(){
  if(practice)return renderRangeReport();
  const roster=net?room.members:[];
  const order=a=>net?roster.findIndex(m=>m.id===a.uid):a.id;
- const ranked=units.slice().sort((a,b)=>b.kills-a.kills||a.deaths-b.deaths||order(a)-order(b));
- const leader=ranked[0];
+ const ranked=units.slice().sort((a,b)=>compareStats(a,b)||order(a)-order(b));
+ const leader=selectMvp(ranked,leadingTeam(score));
  $('boardInfo').textContent=mapNames[stage]+'　·　'+formatMode(net?room.size:3)+'　·　'+clockText(timeLeft);
  const renderSide=team=>{
  const rows=ranked.filter(a=>a.team===team).map(a=>{

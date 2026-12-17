@@ -163,6 +163,8 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 .tag i:before{content:"";display:block;height:100%;width:var(--life);background:currentColor}
 #summary{display:flex;align-items:center;justify-content:center;gap:24px;font:bold 50px Bahnschrift,Arial;margin:22px 0;background:#02091666;padding:13px}
 #summary span{font-size:16px}
+#soloMvp{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;padding:12px 15px;background:linear-gradient(95deg,#ffc63421,#ffd85708);border-left:3px solid #ffdc6b}
+#soloMvp small{margin-left:auto;color:#e8e0cf;font-variant-numeric:tabular-nums}
 @media(max-aspect-ratio:6/5){#lobby{background-position:64% top}#lobby:before{background:#040a15aa}main{padding:0;justify-content:center}footer{justify-content:center;gap:1em;flex-wrap:wrap;height:auto;padding:1em 0}footer .en{display:none}}
 @media(max-width:620px){.brand{font-size:1.42em}.setup{width:100%}.map{height:6em}.tool:first-child{font-size:0}.tool:first-child svg{width:32px;height:32px;padding:5px}h1{font-size:4.4em}.item{grid-template-columns:1fr 84px}.item svg{display:none}.panel{padding:18px}#keys{grid-template-columns:1fr}#radar{width:82px}.score{font-size:1.1em}}
 @media(max-height:650px) and (min-width:621px){
@@ -268,7 +270,7 @@ h2{font-size:30px;font-weight:900;letter-spacing:.03em}
 <div id="shop" class="cover" hidden><section class="panel"><div class="bar"><h2>装备商店</h2><span id="wallet" class="gold"></span></div><div id="departments"><button>枪支</button><button>投掷物</button><button>防具</button></div>
 <p id="shopInfo"></p><div id="inventory"><div id="goods"></div><aside id="preview"></aside></div><button class="primary" id="closeShop">返回对战　[ TAB ]</button></section></div>
 <div class="cover" id="pause" hidden><section class="panel"><div class="eyebrow">PAUSED</div><h2>对战暂停</h2><p id="where"></p><label class="bar">鼠标灵敏度<input id="sens" type="range" min="3" max="25" value="10"></label><label class="bar">音乐音量<input id="volume" type="range" min="0" max="100" value="45"></label><div class="row"><button class="button" id="pauseScores">查看战绩 [ ~ ]</button><button class="button" id="pauseDisplay">画面设置</button></div><button class="button" id="switchRange" hidden>切换练习模式　[ M ]</button><button class="primary" id="resume">继续对战</button><div class="row"><button class="button" id="pauseMusic"></button><button class="button" id="pauseSound"></button></div><button class="button back">返回大厅</button></section></div>
-<div class="cover" id="result" hidden><section class="panel"><div class="eyebrow">MATCH REPORT</div><h2 id="outcome"></h2><div id="summary"></div><p id="details"></p><button id="again" class="primary">再来一局</button><button class="button back">返回大厅</button></section></div>
+<div class="cover" id="result" hidden><section class="panel"><div class="eyebrow">MATCH REPORT</div><h2 id="outcome"></h2><div id="summary"></div><div id="soloMvp" hidden><b class="gold">MVP</b><strong></strong><span role="img" aria-label="MVP">👑</span><small></small></div><p id="details"></p><button id="again" class="primary">再来一局</button><button class="button back">返回大厅</button></section></div>
 <div class="cover" id="error" hidden><section class="panel"><h2>无法启动 3D 画面</h2><p>请在电脑上使用支持 WebGL 的 Chrome 或 Edge，并开启浏览器的图形加速。</p><button class="button back">返回大厅</button></section></div>
 <div id="lan" class="cover" hidden><section id="lanCard" class="panel"></section></div>
 <div id="lanAlert" role="status" hidden></div>
